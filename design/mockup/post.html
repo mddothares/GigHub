@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post a Job</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .page-head { padding: var(--s-10) 0 var(--s-8); }
+    .page-head h1 { font-size: var(--fs-2xl); letter-spacing: -0.035em; }
+    .page-head p { margin-top: 6px; color: var(--muted); max-width: 60ch; }
+    .grid { display: grid; grid-template-columns: 1fr 360px; gap: var(--s-10); align-items: start; }
+    form { display: grid; gap: var(--s-8); }
+    .group { display: grid; gap: var(--s-4); padding-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
+    .group h2 { font-size: var(--fs-md); }
+    .group .hint { font-size: 13.5px; color: var(--muted); margin-top: -8px; }
+    .form-grid.three { grid-template-columns: repeat(3, 1fr); }
+    .preview { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: var(--s-4); }
+    .preview h2 { font-size: var(--fs-sm); color: var(--muted); font-weight: 600; }
+    .submit-bar { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+    .policy { font-size: 13px; color: var(--muted); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .preview { position: static; } .form-grid.three { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .form-grid.three { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <h1>Post a job</h1>
+      <p>Students see the pay, place and safety note before they apply, so be specific. New listings go live after our team reviews them, usually within one working day.</p>
+    </div>
+    <div class="grid">
+      <form id="form" novalidate>
+        <section class="group">
+          <h2>The work</h2>
+          <div class="field" id="f-title"><label for="title">Job title</label><input class="input" id="title" value="Weekend barista assistant"><span class="error"><i class="ph ph-warning-circle"></i>Add a title of at least 3 characters.</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="type">Employment type</label><select class="input" id="type"><option value="part_time">Part-time</option><option value="full_time">Full-time</option><option value="temporary">Temporary</option><option value="internship">Internship</option><option value="freelance">Freelance</option><option value="contract">Contract</option><option value="one_time_gig">One-time gig</option><option value="seasonal">Seasonal</option></select></div>
+            <div class="field"><label for="category">Category</label><input class="input" id="category" list="cats" value="Food and beverage"><datalist id="cats"><option>Food and beverage</option><option>Tutoring</option><option>Events</option><option>Technology</option><option>Marketing</option><option>Office and admin</option></datalist></div>
+          </div>
+          <div class="field"><label for="desc">Description</label><textarea class="input" id="desc">Help our baristas during the weekend rush. You will take orders, prepare simple drinks after training, keep the counter clean and handle cash payments.</textarea><span class="help">What the student will do, who they report to, and what a normal shift looks like.</span></div>
+          <div class="form-grid">
+            <div class="field"><label for="skills">Skills</label><input class="input" id="skills" value="Customer service, Bangla and English"><span class="help">Separate with commas.</span></div>
+            <div class="field"><label for="exp">Experience</label><input class="input" id="exp" value="None needed"></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Pay</h2>
+          <p class="hint">Gig Hub does not handle money. This tells students what you will pay and how.</p>
+          <div class="form-grid three">
+            <div class="field"><label for="pay">Amount</label><div class="input-group"><span class="addon">BDT</span><input class="input" id="pay" inputmode="decimal" value="130"></div></div>
+            <div class="field"><label for="structure">Per</label><select class="input" id="structure"><option value="hourly">Hour</option><option value="daily">Day</option><option value="weekly">Week</option><option value="monthly">Month</option><option value="fixed">Fixed total</option></select></div>
+            <div class="field"><label for="method">Paid by</label><select class="input" id="method"><option value="cash">Cash</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="bank_transfer">Bank transfer</option><option value="other">Other agreed method</option></select></div>
+          </div>
+        </section>
+
+        <section class="group">
+          <h2>Place and safety</h2>
+          <div class="form-grid">
+            <div class="field"><label for="locType">Where is the work?</label><select class="input" id="locType"><option value="business_premises">At the business</option><option value="other_place">Other agreed place</option><option value="online">Online</option><option value="private_home">Private home</option></select></div>
+            <div class="field"><label for="area">Area</label><input class="input" id="area" value="Bashundhara"></div>
+          </div>
+          <div id="homeWarn" hidden class="banner warn"><i class="ph-fill ph-warning"></i><div><strong>Students will see a private-home warning</strong><p>Say who else will be present, and consider a first session with a parent or guardian in the room.</p></div></div>
+          <div class="field"><label for="location">Location shown to students</label><input class="input" id="location" value="House 14, Road 7, Block C, Bashundhara R/A"><span class="help">Students read this before they apply. For homes you can share the exact flat after selection.</span></div>
+          <div class="field"><label for="safety">Safety note</label><textarea class="input" id="safety" style="min-height:84px">Shift ends at 10 pm. We pay for a rickshaw to the IUB gate for anyone on the late shift.</textarea><span class="help">Late hours, transport, who supervises, anything that helps a student decide.</span></div>
+        </section>
+
+        <section class="group">
+          <h2>Schedule and seats</h2>
+          <div class="field"><label for="schedule">Schedule</label><input class="input" id="schedule" value="Fri and Sat, 4 pm to 10 pm"></div>
+          <div class="form-grid three">
+            <div class="field"><label for="start">Start date</label><input class="input" type="date" id="start" value="2026-12-12"></div>
+            <div class="field"><label for="end">End date</label><input class="input" type="date" id="end" value="2027-02-28"></div>
+            <div class="field"><label for="deadline">Apply by</label><input class="input" type="date" id="deadline" value="2026-12-14"></div>
+          </div>
+          <div class="field" style="max-width:200px"><label for="vacancies">Seats</label><input class="input" type="number" min="1" max="100" id="vacancies" value="2"><span class="help">How many students you will hire.</span></div>
+        </section>
+
+        <div class="submit-bar">
+          <button class="btn btn-primary btn-lg">Submit for review</button>
+          <a class="btn btn-ghost btn-lg" href="business.html">Cancel</a>
+        </div>
+        <p class="policy">Clearly illegal or unsafe work is not allowed and will be removed. Listings close automatically after the apply-by date, and we will notify you.</p>
+      </form>
+
+      <aside class="preview" aria-label="Preview">
+        <h2>Students will see</h2>
+        <div id="preview"></div>
+        <div class="banner info"><i class="ph ph-shield-check"></i><p>Your listing appears with this card in search after review. Pay, place and the safety note also sit above the Apply button on the full page.</p></div>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mount, jobCard, $, $$, toast } from "./assets/ui.js";
+    mount({ role: "business", current: "post.html" });
+    const read = () => ({
+      id: "preview", biz: "b1", title: $("#title").value || "Job title", type: $("#type").value, pay: Number($("#pay").value) || 0,
+      structure: $("#structure").value, locType: $("#locType").value, area: $("#area").value || "Dhaka", schedule: $("#schedule").value || "Schedule",
+      deadline: $("#deadline").value || "2026-12-31", vacancies: Number($("#vacancies").value) || 1, filled: 0,
+    });
+    const update = () => { $("#preview").innerHTML = jobCard(read()).replace(/href="[^"]*"/, 'href="#" tabindex="-1"'); $("#homeWarn").hidden = $("#locType").value !== "private_home"; };
+    $$("#form input, #form select, #form textarea").forEach((el) => el.addEventListener("input", update));
+    update();
+    $("#form").onsubmit = (e) => {
+      e.preventDefault();
+      if ($("#title").value.trim().length < 3) { $("#f-title").classList.add("invalid"); $("#title").focus(); return; }
+      toast("Submitted. Your listing is pending review.", "ph-hourglass-medium");
+      setTimeout(() => (location.href = "business.html"), 1400);
+    };
+  </script>
+</body>
+</html>

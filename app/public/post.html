@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Post a Job</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from local businesses our team has checked.">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/post.js"></script>
+</head>
+<body class="post-page">
+  <main class="container" id="main">
+    <div class="page-head"><div><h1 id="title">Post a job</h1><p id="intro">Students see the pay, place and safety note before they apply, so be specific. New listings go live after our team reviews them, usually within one working day.</p></div></div>
+    <div class="grid">
+      <form id="form" novalidate>
+        <div id="formTop"></div>
+        <section class="group">
+          <h2>The work</h2>
+          <div class="field"><label for="f-title">Job title</label><input class="input" id="f-title" name="title" maxlength="120" required><span class="error"></span></div>
+          <div class="form-grid">
+            <div class="field"><label for="f-type">Employment type</label><select class="input" id="f-type" name="employment_type"><option value="part_time">Part-time</option><option value="full_time">Full-time</option><option value="temporary">Temporary</option><option value="internship">Internship</option><option value="freelance">Freelance</option><option value="contract">Contract</option><option value="one_time_gig">One-time gig</option><option value="seasonal">Seasonal</option></select></div>
+            <div class="field"><label for="f-category">Category</label><input class="input" id="f-category" name="category" list="cats" maxlength="60" required><datalist id="cats"><option>Food and beverage</option><option>Tutoring</option><option>Events</option><option>Technology</option><option>Design and media</option><option>Marketing</option><option>Office and admin</option><option>Writing</option><option>Retail</option></datalist><span class="error"></span></div>
+          </div>
+          <div class="field"><label for="f-desc">Description</label><textarea class="input" id="f-desc" name="description" maxlength="5000" required></textarea><span class="help">What the student will do, who they report to, and what a normal shift looks like. At least 20 characters.</span><span class="error"></span></div>
+          <div class="form-grid">
+            <div class="field"><label for="f-skills">Skills</label><input class="input" id="f-skills" name="skills" placeholder="Customer service, Excel"><span class="help">Separate with commas.</span></div>
+            <div class="field"><label for="f-exp">Experience</label><input class="input" id="f-exp" name="experience" maxlength="300" placeholder="None needed"></div>
+          </div>
+        </section>
+        <section class="group">
+          <h2>Pay</h2>
+          <p class="hint">Gig Hub does not handle money. This tells students what you will pay and how.</p>
+          <div class="form-grid three">
+            <div class="field"><label for="f-pay">Amount</label><div class="input-group"><span class="addon">BDT</span><input class="input" id="f-pay" name="pay_amount" inputmode="decimal" required></div><span class="error"></span></div>
+            <div class="field"><label for="f-structure">Per</label><select class="input" id="f-structure" name="pay_structure"><option value="hourly">Hour</option><option value="daily">Day</option><option value="weekly">Week</option><option value="monthly">Month</option><option value="fixed">Fixed total</option></select></div>
+            <div class="field"><label for="f-method">Paid by</label><select class="input" id="f-method" name="pay_method"><option value="cash">Cash</option><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="bank_transfer">Bank transfer</option><option value="other">Other agreed method</option></select></div>
+          </div>
+          <div class="field" id="methodNote" hidden><label for="f-mnote">Describe the payment method</label><input class="input" id="f-mnote" name="pay_method_note" maxlength="120"></div>
+        </section>
+        <section class="group">
+          <h2>Place and safety</h2>
+          <div class="form-grid">
+            <div class="field"><label for="f-loc">Where is the work?</label><select class="input" id="f-loc" name="location_type"><option value="business_premises">At the business</option><option value="other_place">Other agreed place</option><option value="online">Online</option><option value="private_home">Private home</option></select></div>
+            <div class="field"><label for="f-arr">Arrangement</label><select class="input" id="f-arr" name="work_arrangement"><option value="">Choose automatically</option><option value="on_site">On-site</option><option value="remote">Remote</option><option value="hybrid">Hybrid</option></select></div>
+          </div>
+          <div id="homeWarn" hidden class="banner warn"><i class="ph-fill ph-warning"></i><div><strong>Students will see a private-home warning</strong><p>Say who else will be present, and consider a first session with a parent or guardian in the room.</p></div></div>
+          <div class="form-grid">
+            <div class="field"><label for="f-location">Location shown to students</label><input class="input" id="f-location" name="location_text" maxlength="200" required><span class="help">Students read this before they apply.</span><span class="error"></span></div>
+            <div class="field"><label for="f-area">Area</label><input class="input" id="f-area" name="area" list="areas" maxlength="80"><datalist id="areas"></datalist></div>
+          </div>
+          <div class="field"><label for="f-safety">Safety note</label><textarea class="input" id="f-safety" name="safety_note" maxlength="1000" style="min-height:84px"></textarea><span class="help">Late hours, transport, who supervises, anything that helps a student decide.</span></div>
+        </section>
+        <section class="group">
+          <h2>Schedule and seats</h2>
+          <div class="field"><label for="f-schedule">Schedule</label><input class="input" id="f-schedule" name="schedule" maxlength="200" placeholder="Fri and Sat, 4 pm to 10 pm"></div>
+          <div class="form-grid three">
+            <div class="field"><label for="f-start">Start date</label><input class="input" type="date" id="f-start" name="start_date"></div>
+            <div class="field"><label for="f-end">End date</label><input class="input" type="date" id="f-end" name="end_date"><span class="error"></span></div>
+            <div class="field"><label for="f-deadline">Apply by</label><input class="input" type="date" id="f-deadline" name="deadline" required><span class="error"></span></div>
+          </div>
+          <div class="field" style="max-width:200px"><label for="f-vac">Seats</label><input class="input" type="number" min="1" max="100" id="f-vac" name="vacancies" value="1" required><span class="help">How many students you will hire.</span><span class="error"></span></div>
+        </section>
+        <div class="form-error"></div>
+        <div class="row"><button class="btn btn-primary btn-lg" id="submitBtn">Submit for review</button><a class="btn btn-ghost btn-lg" href="business.html">Cancel</a></div>
+        <p class="note-text">Clearly illegal or unsafe work is not allowed and will be removed. Listings close automatically after the apply-by date, and we will notify you.</p>
+      </form>
+      <aside class="preview" aria-label="Preview"><h2>Students will see</h2><div id="preview"></div><div class="banner info"><i class="ph ph-shield-check"></i><p>Your listing appears with this card in search after review. Pay, place and the safety note also sit above the Apply button on the full page.</p></div></aside>
+    </div>
+  </main>
+</body>
+</html>

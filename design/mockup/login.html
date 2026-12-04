@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gig Hub Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .auth { min-height: calc(100dvh - var(--header-h)); display: grid; grid-template-columns: 1fr 1fr; }
+    .auth-form { display: flex; justify-content: center; padding: var(--s-12) var(--s-6); }
+    .auth-form .inner { width: min(100%, 440px); display: grid; gap: var(--s-6); align-content: start; }
+    .auth-form h1 { font-size: var(--fs-xl); letter-spacing: -0.03em; }
+    .auth-form .sub { margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); }
+    .auth-form form { display: grid; gap: var(--s-4); }
+    .proof { display: grid; gap: var(--s-3); padding: var(--s-4); border: 1px dashed var(--line-strong); border-radius: 14px; }
+    .proof.invalid { border-color: var(--danger); }
+    .proof .head strong { font-size: var(--fs-sm); display: block; }
+    .proof .head span { font-size: 13px; color: var(--muted); }
+    .proof .perr { display: none; font-size: 13px; color: var(--danger); gap: 6px; align-items: center; }
+    .proof.invalid .perr { display: flex; }
+    .switch { font-size: var(--fs-sm); color: var(--muted); text-align: center; }
+    .switch a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    .auth-side { position: relative; overflow: hidden; background: var(--surface-2); }
+    .auth-side img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .auth-side::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(6 20 14 / 0.85)); }
+    .auth-side .quote { position: absolute; left: var(--s-10); right: var(--s-10); bottom: var(--s-10); z-index: 1; color: #f2f6f4; display: grid; gap: var(--s-3); }
+    .auth-side .quote p { font-size: var(--fs-lg); font-weight: 500; line-height: 1.3; letter-spacing: -0.02em; max-width: 30ch; }
+    .auth-side .quote span { font-size: var(--fs-sm); color: rgb(242 246 244 / 0.8); }
+    .done { text-align: center; display: grid; gap: var(--s-3); justify-items: center; padding: var(--s-8) 0; }
+    .done .ic { width: 56px; height: 56px; border-radius: 16px; background: var(--accent-soft); color: var(--accent-soft-ink); display: grid; place-items: center; font-size: 1.7rem; }
+    @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-side { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="auth">
+    <div class="auth-form"><div class="inner" id="inner"></div></div>
+    <div class="auth-side">
+      <img src="https://picsum.photos/id/1/1000/1300" alt="A student working on a laptop">
+      <div class="quote" id="sideCopy"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mount, $, $$ } from "./assets/ui.js";
+    mount({ role: "public", withFooter: false });
+    const params = new URLSearchParams(location.search);
+    const state = { portal: params.get("portal") || "student", mode: params.get("mode") || "login" };
+
+    const side = {
+      student: ["Pay, place and safety notes, before you apply.", "For IUB students. Sign up with your iub.edu.bd email."],
+      business: ["Post a job, read every application, choose who you hire.", "For shops, cafes, tutors and other small businesses."],
+      company: ["Fill internships and part-time roles with IUB students.", "For registered companies and organizations."],
+    };
+
+    const field = (id, label, type = "text", extra = "", help = "", err = "") => `
+      <div class="field" id="f-${id}"><label for="${id}">${label}</label>${extra || `<input class="input" id="${id}" type="${type}">`}
+      ${help ? `<span class="help">${help}</span>` : ""}${err ? `<span class="error"><i class="ph ph-warning-circle"></i>${err}</span>` : ""}</div>`;
+
+    function render() {
+      const reg = state.mode === "register";
+      const p = state.portal;
+      const title = reg ? { student: "Create a student account", business: "Register your business", company: "Register your company" }[p]
+                        : { student: "Student log in", business: "Business log in", company: "Company log in" }[p];
+      let fields = "";
+      if (reg && p === "student") {
+        fields += field("name", "Full name");
+        fields += field("email", "IUB email", "email", `<input class="input" id="email" type="email" placeholder="2310968@iub.edu.bd" autocomplete="email">`, "We send a confirmation link to this address.", "Use your iub.edu.bd email address.");
+      } else if (reg && p === "business") {
+        fields += field("name", "Business name", "text", "", "Shown on your job listings.");
+        fields += field("email", "Email", "email");
+        fields += field("phone", "Phone", "tel");
+        fields += field("address", "Business address", "text", "", "", "Enter the address where the business operates.");
+        fields += `<div class="proof" id="proof">
+          <div class="head"><strong>Show us the business is real</strong><span>Add at least one. Our team checks it before your account is verified.</span></div>
+          ${field("website", "Website", "url", `<input class="input" id="website" type="url" placeholder="https://">`)}
+          ${field("social", "Facebook, Instagram or LinkedIn page", "url", `<input class="input" id="social" type="url" placeholder="https://facebook.com/...">`)}
+          ${field("maps", "Google Maps listing", "url", `<input class="input" id="maps" type="url" placeholder="https://maps.app.goo.gl/...">`)}
+          ${field("licence", "Trade licence number", "text")}
+          <span class="perr"><i class="ph ph-warning-circle"></i>Add at least one of these so we can check your business.</span>
+        </div>`;
+      } else if (reg && p === "company") {
+        fields += field("legal", "Registered organization name", "text", "", "As written on your registration.", "Enter the registered name.");
+        fields += field("regno", "Registration or trade licence number", "text", "", "", "Enter the registration number.");
+        fields += field("email", "Company email", "email");
+        fields += `<div class="form-grid">${field("phone", "Phone", "tel")}${field("website", "Website (optional)", "url", `<input class="input" id="website" type="url" placeholder="https://">`)}</div>`;
+      } else {
+        fields += field("email", "Email", "email", `<input class="input" id="email" type="email" autocomplete="email">`);
+      }
+      fields += field("password", "Password", "password", `<input class="input" id="password" type="password" autocomplete="${reg ? "new-password" : "current-password"}">`, reg ? "At least 8 characters." : "", reg ? "Use at least 8 characters." : "");
+
+      $("#inner").innerHTML = `
+        <div class="segmented" role="group" aria-label="Account type">
+          <button type="button" data-portal="student" aria-pressed="${p === "student"}"><i class="ph ph-student"></i>Student</button>
+          <button type="button" data-portal="business" aria-pressed="${p === "business"}"><i class="ph ph-storefront"></i>Business</button>
+          <button type="button" data-portal="company" aria-pressed="${p === "company"}"><i class="ph ph-buildings"></i>Company</button>
+        </div>
+        <div><h1>${title}</h1><p class="sub">${reg && p !== "student" ? "Your account starts as pending. You can post jobs right away, and they go live after our team reviews them." : reg ? "Only iub.edu.bd addresses can register as students." : "Welcome back."}</p></div>
+        <form id="form" novalidate>
+          ${fields}
+          <div id="formErr"></div>
+          <button class="btn btn-primary btn-lg btn-block">${reg ? "Create account" : "Log in"}</button>
+          ${reg ? "" : `<a href="#" class="muted" style="font-size:13px;text-align:center">Forgot your password?</a>`}
+        </form>
+        <p class="switch">${reg ? `Already have an account? <a href="#" data-mode="login">Log in</a>` : `New to Gig Hub? <a href="#" data-mode="register">Create an account</a>`}</p>`;
+      $("#sideCopy").innerHTML = `<p>${side[p][0]}</p><span>${side[p][1]}</span>`;
+
+      $$("[data-portal]").forEach((b) => (b.onclick = () => { state.portal = b.dataset.portal; render(); }));
+      $$("[data-mode]").forEach((a) => (a.onclick = (e) => { e.preventDefault(); state.mode = a.dataset.mode; render(); }));
+      $("#form").onsubmit = (e) => { e.preventDefault(); submit(); };
+    }
+
+    function submit() {
+      $$(".field.invalid").forEach((f) => f.classList.remove("invalid"));
+      $("#proof")?.classList.remove("invalid");
+      const v = (id) => ($("#" + id)?.value || "").trim();
+      let ok = true;
+      const bad = (id) => { $("#f-" + id)?.classList.add("invalid"); ok = false; };
+      if (state.mode === "login") {
+        if (!v("email") || !v("password")) { $("#formErr").innerHTML = `<div class="banner bad"><i class="ph ph-warning-circle"></i><p>That email and password did not match an account.</p></div>`; return; }
+        location.href = state.portal === "student" ? "student.html" : "business.html"; return;
+      }
+      if (state.portal === "student" && !/@(.+\.)?iub\.edu\.bd$/i.test(v("email"))) bad("email");
+      if (state.portal === "business") {
+        if (v("address").length < 5) bad("address");
+        if (!["website", "social", "maps", "licence"].some((id) => v(id))) { $("#proof").classList.add("invalid"); ok = false; }
+      }
+      if (state.portal === "company") { if (!v("legal")) bad("legal"); if (!v("regno")) bad("regno"); }
+      if (v("password").length < 8) bad("password");
+      if (!ok) { $(".invalid input, .proof.invalid input")?.focus(); return; }
+      $("#inner").innerHTML = state.portal === "student"
+        ? `<div class="done"><span class="ic"><i class="ph ph-envelope-simple-open"></i></span><h1>Check your IUB inbox</h1><p class="muted">We sent a confirmation link to <b>${v("email")}</b>. Open it to finish creating your account.</p></div>`
+        : `<div class="done"><span class="ic"><i class="ph ph-hourglass-medium"></i></span><h1>Account created, pending review</h1><p class="muted">Confirm your email first. Our team then checks your details, usually within one working day. You can post jobs in the meantime.</p><a class="btn btn-primary" href="business.html">Go to dashboard</a></div>`;
+    }
+    render();
+  </script>
+</body>
+</html>

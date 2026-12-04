@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .shell { display: grid; grid-template-columns: 280px 1fr; gap: var(--s-8); padding-top: var(--s-8); align-items: start; }
+    .side { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: var(--s-4); }
+    .side .head { display: flex; justify-content: space-between; align-items: center; }
+    .side .head h2 { font-size: var(--fs-md); }
+    .job-list { display: grid; gap: 4px; }
+    .job-item { display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; text-decoration: none; border: 1px solid transparent; }
+    .job-item:hover { background: var(--surface-2); }
+    .job-item[aria-current="true"] { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-1); }
+    .job-item strong { font-size: var(--fs-sm); font-weight: 600; }
+    .job-item .meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: 12px; color: var(--muted); }
+    .acct { font-size: 13px; }
+    .manage-head { display: grid; gap: var(--s-3); padding-bottom: var(--s-6); }
+    .manage-head .top { display: flex; justify-content: space-between; gap: var(--s-4); align-items: start; flex-wrap: wrap; }
+    .manage-head h1 { font-size: var(--fs-xl); letter-spacing: -0.03em; }
+    .manage-head .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .manage-head .sub { display: flex; gap: var(--s-5); flex-wrap: wrap; align-items: center; font-size: 13.5px; color: var(--muted); }
+    .panel { padding-top: var(--s-6); }
+    .applicant { display: grid; grid-template-columns: 44px 1fr auto; gap: var(--s-4); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); align-items: start; }
+    .applicant:last-child { border-bottom: 0; }
+    .applicant .who { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .applicant .who strong { font-size: var(--fs-base); }
+    .applicant .uni { font-size: 13px; color: var(--muted); }
+    .applicant .msg { margin-top: 8px; font-size: var(--fs-sm); color: var(--ink-2); max-width: 62ch; }
+    .applicant .skills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+    .applicant .acts { display: flex; gap: 8px; align-items: center; }
+    .applicant .contact { margin-top: 10px; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; color: var(--accent); font-weight: 600; }
+    .applicant.dim { opacity: 0.62; }
+    .completion { display: grid; grid-template-columns: 1fr 180px; gap: var(--s-6); padding: var(--s-6); }
+    .completion img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+    .completion .note { font-size: var(--fs-sm); color: var(--ink-2); margin-top: var(--s-3); padding: var(--s-4); background: var(--surface-2); border-radius: 12px; }
+    .completion .acts { display: flex; gap: 8px; margin-top: var(--s-4); flex-wrap: wrap; }
+    .terms-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
+    .terms-grid dt { font-size: 12.5px; color: var(--muted); }
+    .terms-grid dd { margin: 4px 0 0; font-size: var(--fs-sm); font-weight: 500; }
+    .mobile-jobs { display: none; }
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .side { display: none; }
+      .mobile-jobs { display: block; margin-bottom: var(--s-5); }
+      .completion { grid-template-columns: 1fr; }
+      .terms-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 560px) { .applicant { grid-template-columns: 1fr; } .applicant .avatar { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="container shell">
+    <aside class="side" aria-label="Your jobs">
+      <div class="banner ok acct"><i class="ph-fill ph-seal-check"></i><div><strong>Verified business</strong>Your listings show the verified badge.</div></div>
+      <div class="head"><h2>Your jobs</h2><a class="btn btn-primary btn-sm" href="post.html"><i class="ph ph-plus"></i>Post a job</a></div>
+      <nav class="job-list">
+        <a class="job-item" href="#" aria-current="true"><strong>Weekend barista assistant</strong><span class="meta"><span class="pill ok">Open</span>4 applicants</span></a>
+        <a class="job-item" href="#"><strong>Kitchen helper, winter menu</strong><span class="meta"><span class="pill warn">Pending verification</span>Not public yet</span></a>
+        <a class="job-item" href="#"><strong>Cashier, December rush</strong><span class="meta"><span class="pill">Closed, deadline passed</span>1 hired</span></a>
+      </nav>
+    </aside>
+
+    <section>
+      <div class="mobile-jobs field"><label for="jobPick">Job</label><select class="input" id="jobPick"><option>Weekend barista assistant</option><option>Kitchen helper, winter menu (pending)</option><option>Cashier, December rush (closed)</option></select></div>
+      <header class="manage-head">
+        <div class="top">
+          <h1>Weekend barista assistant</h1>
+          <div style="display:flex;gap:8px"><a class="btn btn-secondary btn-sm" href="post.html?id=j1"><i class="ph ph-pencil-simple"></i>Edit</a><button class="btn btn-ghost btn-sm" id="closeJob"><i class="ph ph-lock-simple"></i>Close listing</button></div>
+        </div>
+        <div class="pills"><span class="pill ok"><i class="ph-fill ph-seal-check"></i>Verified</span><span class="pill ok" id="jobState">Open</span><span class="pill">Part-time</span></div>
+        <div class="sub"><span id="seatInfo"></span><span>Apply by 14 Dec</span><span>BDT 130 / hour, cash</span></div>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="applicants">Applicants <span class="n">4</span></button>
+        <button role="tab" aria-selected="false" data-tab="work">Work and payment <span class="n">1</span></button>
+        <button role="tab" aria-selected="false" data-tab="details">Listing details</button>
+      </div>
+
+      <div class="panel" id="tab-applicants"><div id="filledBanner"></div><div id="applicants"></div></div>
+
+      <div class="panel" id="tab-work" hidden>
+        <article class="surface completion" id="comp">
+          <div>
+            <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap">
+              <div><h3 style="font-size:var(--fs-md)">Farhan Kabir, seat 1</h3><p class="muted" style="font-size:13px;margin-top:4px">Marked as done on Sat 13 Dec, 10:20 pm</p></div>
+              <span class="pill warn" id="compPill"><i class="ph-fill ph-hourglass-medium"></i>Waiting for you</span>
+            </div>
+            <p class="note">Worked both shifts, Friday 4 pm to 10 pm and Saturday 4 pm to 10:15 pm. Closed the till with Rumana on Saturday.</p>
+            <div class="acts" id="compActs">
+              <button class="btn btn-primary" id="confirmBtn"><i class="ph ph-check"></i>Confirm work</button>
+              <button class="btn btn-secondary" id="rejectBtn">Send back</button>
+            </div>
+            <div id="rejectBox" hidden style="margin-top:14px">
+              <div class="field" id="rf"><label for="reason">Reason for sending back</label><textarea class="input" id="reason" placeholder="Tell the student what is missing"></textarea><span class="error"><i class="ph ph-warning-circle"></i>A reason is required so the student knows what to fix.</span></div>
+              <div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-danger btn-sm" id="sendBack">Send back to student</button><button class="btn btn-ghost btn-sm" id="cancelBack">Cancel</button></div>
+            </div>
+          </div>
+          <img src="https://picsum.photos/id/431/400/300" alt="Photo attached by the student" loading="lazy">
+        </article>
+        <article class="surface pad" style="margin-top:16px" id="payBox">
+          <h3 style="font-size:var(--fs-md)">Payment</h3>
+          <p class="muted" style="font-size:14px;margin-top:6px">You can record payment after you confirm the work. Gig Hub does not send money. This is a record both of you can see.</p>
+        </article>
+      </div>
+
+      <div class="panel" id="tab-details" hidden>
+        <div class="banner info" style="margin-bottom:20px"><i class="ph ph-info"></i><p>Changing the pay, place, safety note, employment type or schedule sends the listing back for review. Fixing the description or skills does not.</p></div>
+        <dl class="terms-grid">
+          <div><dt>Pay</dt><dd>BDT 130 / hour</dd></div><div><dt>Paid by</dt><dd>Cash</dd></div><div><dt>Place</dt><dd>At the business</dd></div>
+          <div><dt>Address</dt><dd>House 14, Road 7, Block C, Bashundhara R/A</dd></div><div><dt>Schedule</dt><dd>Fri and Sat, 4 pm to 10 pm</dd></div><div><dt>Seats</dt><dd>2</dd></div>
+          <div style="grid-column:1/-1"><dt>Safety note</dt><dd>Shift ends at 10 pm. We pay for a rickshaw to the IUB gate for anyone on the late shift.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mount, $, $$, esc, toast, modal, seats } from "./assets/ui.js";
+    import { applicants } from "./assets/data.js";
+    mount({ role: "business", current: "business.html" });
+    const job = { vacancies: 2 };
+    const filled = () => applicants.filter((a) => a.status === "selected").length;
+
+    function renderApplicants() {
+      const full = filled() >= job.vacancies;
+      $("#seatInfo").innerHTML = seats(job.vacancies, filled());
+      $("#filledBanner").innerHTML = full ? `<div class="banner ok" style="margin-bottom:8px"><i class="ph-fill ph-check-circle"></i><p><b>All seats are filled.</b> The listing no longer accepts applications. Remaining applicants keep their status until you decide.</p></div>` : "";
+      if (full) { $("#jobState").className = "pill"; $("#jobState").textContent = "Filled"; }
+      $("#applicants").innerHTML = applicants.map((a) => {
+        const sel = a.status === "selected", no = a.status === "not_selected";
+        return `<div class="applicant ${no ? "dim" : ""}">
+          <span class="avatar lg">${a.initials}</span>
+          <div>
+            <div class="who"><strong>${esc(a.name)}</strong><span class="uni">${esc(a.uni)}</span><span class="uni">Applied ${a.when.toLowerCase()}</span></div>
+            <p class="msg">${esc(a.message)}</p>
+            <div class="skills">${a.skills.map((s) => `<span class="tag">${esc(s)}</span>`).join("")}</div>
+            ${sel ? `<span class="contact"><i class="ph ph-phone"></i>${a.phone}</span>` : ""}
+          </div>
+          <div class="acts">
+            ${sel ? `<span class="pill ok"><i class="ph-fill ph-check-circle"></i>Selected, seat ${a.seat}</span>`
+              : no ? `<span class="pill">Not selected</span>`
+              : full ? `<span class="pill">Applied</span>`
+              : `<button class="btn btn-ghost btn-sm" data-no="${a.id}">Not selected</button><button class="btn btn-primary btn-sm" data-sel="${a.id}">Select</button>`}
+          </div>
+        </div>`;
+      }).join("");
+    }
+    renderApplicants();
+
+    $("#applicants").onclick = (e) => {
+      const s = e.target.closest("[data-sel]"), n = e.target.closest("[data-no]");
+      if (s) {
+        const a = applicants.find((x) => x.id === s.dataset.sel);
+        const seat = filled() + 1, last = seat === job.vacancies;
+        const m = modal(`<div class="modal-head"><div><h2>Select ${esc(a.name)}?</h2><p class="muted" style="margin-top:4px;font-size:14px">This fills seat ${seat} of ${job.vacancies}.${last ? " It is the last seat, so the listing stops accepting applications." : ""} ${esc(a.name.split(" ")[0])} gets a notification and you both see each other's phone number.</p></div><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+          <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="doSel">Select for seat ${seat}</button></div>`);
+        $("#doSel").onclick = () => { a.status = "selected"; a.seat = seat; a.phone = "01923 774 015"; m.close(); renderApplicants(); toast(`${esc(a.name)} selected for seat ${seat}.`); };
+      }
+      if (n) { const a = applicants.find((x) => x.id === n.dataset.no); a.status = "not_selected"; renderApplicants(); toast(`${esc(a.name)} marked as not selected.`, "ph-info"); }
+    };
+
+    $$(".tabs button").forEach((b) => (b.onclick = () => {
+      $$(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      ["applicants", "work", "details"].forEach((t) => ($("#tab-" + t).hidden = t !== b.dataset.tab));
+    }));
+
+    $("#rejectBtn").onclick = () => { $("#rejectBox").hidden = false; $("#reason").focus(); };
+    $("#cancelBack").onclick = () => { $("#rejectBox").hidden = true; };
+    $("#sendBack").onclick = () => {
+      if ($("#reason").value.trim().length < 5) { $("#rf").classList.add("invalid"); return; }
+      $("#rejectBox").hidden = true; $("#compActs").hidden = true;
+      $("#compPill").outerHTML = `<span class="pill bad">Sent back</span>`;
+      toast("Sent back to Farhan with your reason.", "ph-arrow-counter-clockwise");
+    };
+    $("#confirmBtn").onclick = () => {
+      $("#compActs").hidden = true;
+      $("#compPill").outerHTML = `<span class="pill ok"><i class="ph-fill ph-seal-check"></i>Confirmed</span>`;
+      $("#payBox").innerHTML = `<h3 style="font-size:var(--fs-md)">Payment</h3><p class="muted" style="font-size:14px;margin-top:6px">Did you pay Farhan BDT 1,560 in cash for 12 hours? Gig Hub does not send money. This is a record both of you can see.</p>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn btn-primary" id="paid"><i class="ph ph-money"></i>Mark as paid</button><button class="btn btn-secondary" id="unpaid">Mark as not paid</button></div>`;
+      $("#paid").onclick = () => { $("#payBox").innerHTML = `<div class="pay-row" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><div style="display:flex;gap:12px;align-items:center"><i class="ph-fill ph-money" style="font-size:1.4rem;color:var(--accent)"></i><div><b>Paid</b><div class="muted" style="font-size:12.5px">Marked by you just now. Farhan can see this.</div></div></div><button class="btn btn-ghost btn-sm">Change</button></div>`; toast("Recorded as paid."); };
+      $("#unpaid").onclick = () => toast("Recorded as not paid.", "ph-info");
+      toast("Work confirmed. You can now record the payment.");
+    };
+    $("#closeJob").onclick = () => {
+      const m = modal(`<div class="modal-head"><div><h2>Close this listing?</h2><p class="muted" style="margin-top:4px;font-size:14px">Students can no longer apply. Selected students and their work records stay as they are.</p></div><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div><div class="modal-foot"><button class="btn btn-ghost" data-close>Keep open</button><button class="btn btn-danger" data-close id="doClose">Close listing</button></div>`);
+      $("#doClose").addEventListener("click", () => { $("#jobState").className = "pill"; $("#jobState").textContent = "Closed"; toast("Listing closed.", "ph-lock-simple"); });
+    };
+  </script>
+</body>
+</html>

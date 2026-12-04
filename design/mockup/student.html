@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .page-head { padding: var(--s-10) 0 var(--s-8); }
+    .page-head h1 { font-size: var(--fs-2xl); letter-spacing: -0.035em; }
+    .page-head p { margin-top: 6px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: 1fr 360px; gap: var(--s-10); align-items: start; }
+    .assign { padding: var(--s-6); display: grid; gap: var(--s-5); }
+    .assign + .assign { margin-top: var(--s-4); }
+    .assign-head { display: flex; justify-content: space-between; gap: var(--s-4); align-items: start; }
+    .assign-head h3 { font-size: var(--fs-md); }
+    .assign-head .sub { font-size: 13.5px; color: var(--muted); margin-top: 4px; }
+    .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .steps li { position: relative; display: grid; gap: 8px; font-size: 12.5px; color: var(--muted); padding-right: 8px; }
+    .steps li::before { content: ""; position: absolute; top: 11px; left: 24px; right: 0; height: 2px; background: var(--line); }
+    .steps li:last-child::before { display: none; }
+    .steps .dot { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--line-strong); background: var(--surface); display: grid; place-items: center; font-size: 13px; position: relative; z-index: 1; }
+    .steps li.done { color: var(--ink-2); }
+    .steps li.done::before { background: var(--accent); }
+    .steps li.done .dot { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+    .steps li.now { color: var(--ink); font-weight: 600; }
+    .steps li.now .dot { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+    .steps li.bad .dot { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
+    .drop { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4); border: 1.5px dashed var(--line-strong); border-radius: 12px; font-size: var(--fs-sm); color: var(--ink-2); cursor: pointer; }
+    .drop:hover { border-color: var(--accent); }
+    .drop i { font-size: 1.5rem; color: var(--muted); }
+    .pay-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; padding: var(--s-4); border-radius: 12px; background: var(--surface-2); }
+    .pay-row .what { display: flex; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); }
+    .pay-row .what i { font-size: 1.4rem; color: var(--accent); }
+    .history { font-size: 12.5px; color: var(--muted); display: grid; gap: 4px; }
+    .side h2 { font-size: var(--fs-md); margin-bottom: var(--s-3); }
+    .side section + section { margin-top: var(--s-10); }
+    .app-list { display: grid; }
+    .app-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .app-row:first-child { padding-top: 0; }
+    .app-row strong { font-size: var(--fs-sm); font-weight: 600; }
+    .app-row span.s { font-size: 12.5px; color: var(--muted); }
+    .rec { display: grid; gap: var(--s-3); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .steps { grid-template-columns: 1fr 1fr; row-gap: 14px; } .steps li::before { display: none; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <h1>Good evening, Tasnim</h1>
+      <p>You have 3 jobs in progress and 2 applications waiting for a decision.</p>
+    </div>
+    <div class="grid">
+      <section aria-labelledby="workTitle">
+        <div class="section-head"><h2 class="section-title" id="workTitle">Your work</h2></div>
+
+        <article class="surface assign" id="a1">
+          <div class="assign-head">
+            <div><h3>Event registration desk</h3><p class="sub">Shapla Events Ltd, Sat 20 Dec, BDT 1,500 / day, cash</p></div>
+            <span class="pill ok"><i class="ph-fill ph-check-circle"></i>Selected</span>
+          </div>
+          <ol class="steps"><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Selected</li><li class="now"><span class="dot"></span>Mark as done</li><li><span class="dot"></span>Employer confirms</li><li><span class="dot"></span>Payment recorded</li></ol>
+          <div class="banner info"><i class="ph ph-phone"></i><p>Supervisor contact, shared after selection: <b>Rafiq Ahmed, 01819 220 471</b>. Report the listing if anything differs from what was posted.</p></div>
+          <form class="done-form" style="display:grid;gap:12px">
+            <div class="field"><label for="note1">Completion note <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="input" id="note1" placeholder="What you did, hours worked, anything the employer should know"></textarea></div>
+            <label class="drop"><i class="ph ph-image"></i><span><b>Add a photo</b> (optional)<br><span class="muted" style="font-size:12.5px">JPEG or PNG, up to 2 MB</span></span><input type="file" accept="image/jpeg,image/png" hidden></label>
+            <div><button class="btn btn-primary" type="submit">Submit as done</button></div>
+          </form>
+        </article>
+
+        <article class="surface assign">
+          <div class="assign-head">
+            <div><h3>Bangla to English translator</h3><p class="sub">Golpo Press, BDT 3,000 fixed, bKash</p></div>
+            <span class="pill bad"><i class="ph-fill ph-arrow-counter-clockwise"></i>Sent back</span>
+          </div>
+          <ol class="steps"><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Selected</li><li class="bad"><span class="dot"><i class="ph ph-x"></i></span>Marked as done</li><li><span class="dot"></span>Employer confirms</li><li><span class="dot"></span>Payment recorded</li></ol>
+          <div class="banner bad"><i class="ph ph-chat-centered-text"></i><div><strong>Reason from Golpo Press</strong><p>The second story is missing its last page. Please add it and submit again.</p></div></div>
+          <div><button class="btn btn-secondary" id="resubmit"><i class="ph ph-arrow-counter-clockwise"></i>Submit again</button></div>
+        </article>
+
+        <article class="surface assign">
+          <div class="assign-head">
+            <div><h3>Leaflet distribution, Uttara</h3><p class="sub">Uttara Fitness Club, Fri 12 Dec, BDT 900 fixed, bKash</p></div>
+            <span class="pill ok"><i class="ph-fill ph-seal-check"></i>Confirmed</span>
+          </div>
+          <ol class="steps"><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Selected</li><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Marked as done</li><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Employer confirmed</li><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Payment recorded</li></ol>
+          <div class="pay-row">
+            <div class="what"><i class="ph-fill ph-money"></i><div><b>Paid</b><div class="muted" style="font-size:12.5px">Marked by Uttara Fitness Club, 13 Dec, 6:40 pm</div></div></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" id="notPaid">I was not paid</button></div>
+          </div>
+          <div class="history"><span>Payment history</span><span>13 Dec, 6:40 pm. Uttara Fitness Club marked this as paid.</span></div>
+        </article>
+      </section>
+
+      <aside class="side">
+        <section>
+          <h2>Applications</h2>
+          <div class="app-list">
+            <a class="app-row" href="job.html?id=j1"><strong>Weekend barista assistant</strong><span class="pill">Applied</span><span class="s">Kacha Morich Cafe, 3 days ago</span></a>
+            <a class="app-row" href="job.html?id=j4"><strong>Home tutor, Class 8 maths</strong><span class="pill">Applied</span><span class="s">Notun Path Tutoring, today</span></a>
+            <a class="app-row" href="job.html?id=j5"><strong>Website QA intern</strong><span class="pill">Not selected</span><span class="s">Nodi Software Ltd, 1 week ago</span></a>
+          </div>
+        </section>
+        <section>
+          <h2>Matches your skills</h2>
+          <div class="rec" id="rec"></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mount, jobCard, $, toast, modal } from "./assets/ui.js";
+    import { jobs } from "./assets/data.js";
+    mount({ role: "student", current: "student.html" });
+    $("#rec").innerHTML = [jobs[1], jobs[7]].map(jobCard).join("");
+
+    $("#a1 form").onsubmit = (e) => {
+      e.preventDefault();
+      $("#a1 .steps").innerHTML = `<li class="done"><span class="dot"><i class="ph ph-check"></i></span>Selected</li><li class="done"><span class="dot"><i class="ph ph-check"></i></span>Marked as done</li><li class="now"><span class="dot"></span>Employer confirms</li><li><span class="dot"></span>Payment recorded</li>`;
+      $("#a1 form").outerHTML = `<div class="banner info"><i class="ph ph-hourglass-medium"></i><p><b>Waiting for Shapla Events Ltd to confirm.</b> You will get a notification when they decide.</p></div>`;
+      $("#a1 .pill").outerHTML = `<span class="pill warn"><i class="ph-fill ph-hourglass-medium"></i>Pending confirmation</span>`;
+      toast("Marked as done. Shapla Events Ltd has been notified.");
+    };
+    $("#resubmit").onclick = () => toast("Opens the same completion form with your earlier note filled in.", "ph-info");
+    $("#notPaid").onclick = () => {
+      const m = modal(`<div class="modal-head"><div><h2>Record that you were not paid</h2><p class="muted" style="margin-top:4px;font-size:14px">This adds a new record. The employer's earlier record stays in the history.</p></div><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+        <div class="field"><label for="np">What happened? <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="input" id="np" placeholder="For example, no bKash transfer received by 15 Dec"></textarea></div>
+        <label style="display:flex;gap:10px;margin-top:14px;font-size:14px"><input type="checkbox" style="accent-color:var(--accent)" checked>Also send a non-payment report to the Gig Hub team</label>
+        <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-danger" id="np-go">Record not paid</button></div>`);
+      $("#np-go").onclick = () => { m.close(); toast("Recorded as not paid. Your report was sent to our team.", "ph-flag"); };
+    };
+  </script>
+</body>
+</html>

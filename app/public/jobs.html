@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Work</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from local businesses our team has checked.">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/jobs.js"></script>
+</head>
+<body class="jobs-page">
+  <main class="container" id="main">
+    <div class="page-head">
+      <div><h1>Find work</h1><p>Only listings our team has checked are shown here.</p></div>
+      <button class="btn btn-secondary filter-toggle" id="filterToggle" aria-controls="filters" aria-expanded="false"><i class="ph ph-sliders-horizontal"></i>Filters</button>
+    </div>
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="field"><label for="q">Keyword</label><div class="input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" id="q" type="search" placeholder="Title, business or skill"></div></div>
+        <fieldset><legend>Employment type</legend><div class="chip-row" data-filter="type"></div></fieldset>
+        <fieldset><legend>Place of work</legend><div class="chip-row" data-filter="location_type"></div></fieldset>
+        <fieldset><legend>Arrangement</legend><div class="chip-row" data-filter="arrangement"></div></fieldset>
+        <div class="field"><label for="category">Category</label><select class="input" id="category"><option value="">All categories</option></select></div>
+        <div class="field"><label for="pay_structure">Pay structure</label><select class="input" id="pay_structure"><option value="">Any</option><option value="hourly">Hourly</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="fixed">Fixed</option></select></div>
+        <div class="field"><label for="area">Area</label><select class="input" id="area"><option value="">Any area</option></select></div>
+        <button class="btn btn-ghost" id="clear" type="button"><i class="ph ph-x"></i>Clear filters</button>
+      </aside>
+      <section aria-label="Results">
+        <div class="results-bar"><span id="count" aria-live="polite"></span><label>Sort <select class="input" id="sort"><option value="new">Newest</option><option value="deadline">Deadline soonest</option><option value="pay">Highest pay</option></select></label></div>
+        <div class="results" id="results"></div>
+        <div class="load-more" id="more"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

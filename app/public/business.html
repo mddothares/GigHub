@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Dashboard</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from local businesses our team has checked.">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/business.js"></script>
+</head>
+<body class="biz">
+  <main class="container shell" id="main">
+    <aside class="side-nav" aria-label="Your jobs">
+      <div id="acct"></div>
+      <div class="head"><h2>Your jobs</h2><a class="btn btn-primary btn-sm" href="post.html"><i class="ph ph-plus"></i>Post a job</a></div>
+      <nav class="job-list" id="jobList"></nav>
+    </aside>
+    <section id="manage" aria-live="polite"></section>
+  </main>
+</body>
+</html>

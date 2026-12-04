@@ -1,0 +1,26 @@
+{
+  "name": "gighub",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gig Hub: part-time and short-term work for IUB students from checked local businesses.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --env-file=.env.local dev-server.js",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "npx supabase db reset",
+    "seed": "node --env-file=.env.local scripts/seed.js",
+    "test": "node --env-file=.env.local --test --test-concurrency=1 tests/*.test.js",
+    "test:e2e": "node tests/e2e/smoke.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.49.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

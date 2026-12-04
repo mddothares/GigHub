@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Account</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from local businesses our team has checked.">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/account.js"></script>
+</head>
+<body class="account">
+  <main class="container" id="main">
+    <div class="page-head"><div><h1>Account</h1><p id="acctSub"></p></div></div>
+    <div class="grid">
+      <section class="stack" style="gap:var(--s-10)">
+        <div id="profileBox"></div>
+        <div id="reportsBox"></div>
+      </section>
+      <aside class="stack" style="gap:var(--s-6)">
+        <div class="surface pad">
+          <h2 class="section-title" style="font-size:var(--fs-md);margin-bottom:12px">Change password</h2>
+          <form id="pwForm" class="stack" novalidate>
+            <div class="field"><label for="cur">Current password</label><input class="input" id="cur" name="current_password" type="password" autocomplete="current-password"><span class="error"></span></div>
+            <div class="field"><label for="npw">New password</label><input class="input" id="npw" name="new_password" type="password" autocomplete="new-password"><span class="error"></span></div>
+            <div class="form-error"></div>
+            <button class="btn btn-secondary">Change password</button>
+          </form>
+        </div>
+        <button class="btn btn-ghost" id="logout2"><i class="ph ph-sign-out"></i>Log out</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

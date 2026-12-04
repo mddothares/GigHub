@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gig Hub: Student Work in Dhaka</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from local businesses our team has checked.">
+  <meta name="theme-color" content="#0b6b4f">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <script type="module" src="js/pages/home.js"></script>
+</head>
+<body class="home">
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Student work with the terms <em>up front.</em></h1>
+          <p class="lead">See the pay, the place and the safety notes before you apply. Every listing is checked by our team first.</p>
+          <div class="ctas">
+            <a class="btn btn-primary btn-lg" href="jobs.html">Find work <i class="ph ph-arrow-right"></i></a>
+            <a class="btn btn-secondary btn-lg" href="#employers">Hire students</a>
+          </div>
+          <p class="live" id="live" aria-live="polite"></p>
+        </div>
+        <div class="card-stack" id="stack" aria-label="Latest listings"></div>
+      </div>
+    </section>
+
+    <section class="search-band">
+      <div class="container">
+        <form class="search-box" action="jobs.html" role="search">
+          <label class="sr-only" for="hq">Search jobs</label>
+          <div class="input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" id="hq" name="q" type="search" placeholder="Try barista, tutor, data entry"></div>
+          <label class="sr-only" for="harea">Area</label>
+          <select class="input" id="harea" name="area"><option value="">Any area</option></select>
+          <button class="btn btn-primary">Search</button>
+        </form>
+        <div class="chip-row" id="cats"></div>
+      </div>
+    </section>
+
+    <section class="two-kinds">
+      <div class="container">
+        <h2 class="big reveal">Regular hours or a one-day gig. Both are here.</h2>
+        <div class="cols">
+          <div class="reveal" style="--i:1"><div class="col-head"><h3>Regular work</h3><a class="link small" href="jobs.html?type=part_time,full_time,internship,contract,seasonal">See all</a></div><div class="stack" id="regular"></div></div>
+          <div class="reveal" style="--i:2"><div class="col-head"><h3>Short-term gigs</h3><a class="link small" href="jobs.html?type=one_time_gig,freelance,temporary">See all</a></div><div class="stack" id="gigs"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="container">
+        <h2 class="big reveal">You apply. The employer chooses. Nobody races a timer.</h2>
+        <ol class="reveal">
+          <li><span class="ic"><i class="ph ph-paper-plane-tilt"></i></span><h3>Apply</h3><p>Send a short message. The job stays open for other students too.</p></li>
+          <li><span class="ic"><i class="ph ph-hand-pointing"></i></span><h3>Get selected</h3><p>The employer reads every application and picks someone for each seat.</p></li>
+          <li><span class="ic"><i class="ph ph-check-square-offset"></i></span><h3>Finish the work</h3><p>Mark it done with a note or photo. The employer confirms it.</p></li>
+          <li><span class="ic"><i class="ph ph-receipt"></i></span><h3>Record the payment</h3><p>Either side marks it paid or not paid. Both of you see the same status.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="safety" id="safety">
+      <div class="container">
+        <span class="eyebrow">Safety and trust</span>
+        <h2 class="big reveal">Built around the two questions students asked most.</h2>
+        <div class="bento">
+          <div class="b-check reveal">
+            <ul>
+              <li style="--n:0"><i class="ph-fill ph-check-circle"></i>Website or business page</li>
+              <li style="--n:1"><i class="ph-fill ph-check-circle"></i>Google Maps listing</li>
+              <li style="--n:2"><i class="ph-fill ph-check-circle"></i>Trade licence number</li>
+              <li style="--n:3"><i class="ph-fill ph-check-circle"></i>Every new listing reviewed</li>
+            </ul>
+            <div><h3>Every employer is checked</h3><p>Businesses show us proof they are real. New and changed jobs wait for review before students see them.</p></div>
+          </div>
+          <div class="b-terms reveal" style="--i:1">
+            <div class="mini">
+              <div><span>Pay</span><strong>BDT 130 / hour</strong></div>
+              <div><span>Paid by</span><strong>Cash</strong></div>
+              <div><span>Place</span><strong>At the business</strong></div>
+              <div><span>Ends</span><strong>10 pm, rickshaw paid</strong></div>
+            </div>
+            <div><h3>Will I be paid? Where am I going?</h3><p>Pay, payment method, location and the employer's safety note sit above the Apply button on every job.</p></div>
+          </div>
+          <div class="b-report reveal" style="--i:2"><i class="ph ph-flag big-ic"></i><h3>Report a problem</h3><p>Unsafe place, a fake listing or missing pay. Our team reviews every report.</p></div>
+          <div class="b-uni reveal" style="--i:3"><i class="ph ph-buildings big-ic"></i><h3>A university path for serious cases</h3><p>Serious disputes can be escalated to IUB. IUB does not guarantee pay or jobs.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="employers" id="employers">
+      <div class="container">
+        <div class="emp reveal">
+          <div class="seat-demo" aria-hidden="true">
+            <div class="panel">
+              <div class="row" style="justify-content:space-between"><strong style="font-size:15px">Event registration desk</strong><span class="pill ok">Open</span></div>
+              <div class="big-pips" id="seatDemo"><span><i class="ph ph-check"></i></span><span><i class="ph ph-check"></i></span><span><i class="ph ph-check"></i></span><span><i class="ph ph-check"></i></span></div>
+              <div class="applicant-line"><span class="avatar">NJ</span><span class="bar"></span><span class="pill ok">Selected</span></div>
+              <div class="applicant-line"><span class="avatar">AH</span><span class="bar short"></span><span class="pill">Applied</span></div>
+            </div>
+          </div>
+          <div class="copy">
+            <h2>Hiring for a shift or a one-day task?</h2>
+            <p class="muted">Post the job once, read every application and pick the students you want.</p>
+            <ul>
+              <li><i class="ph ph-check"></i>Part-time, internship, freelance, seasonal or one-time work</li>
+              <li><i class="ph ph-check"></i>Hire one student or fill several seats</li>
+              <li><i class="ph ph-check"></i>A verified badge once we have checked your business</li>
+            </ul>
+            <div><a class="btn btn-primary btn-lg" href="login.html?portal=business&mode=register">Hire students</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

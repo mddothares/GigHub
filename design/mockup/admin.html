@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gig Hub Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .page-head { padding: var(--s-10) 0 var(--s-6); }
+    .page-head h1 { font-size: var(--fs-2xl); letter-spacing: -0.035em; }
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); margin-bottom: var(--s-8); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .stats div { padding: var(--s-5) var(--s-4) var(--s-5) 0; }
+    .stats div + div { padding-left: var(--s-5); border-left: 1px solid var(--line); }
+    .stats span { display: block; font-size: 12.5px; color: var(--muted); }
+    .stats strong { display: block; margin-top: 4px; font-size: var(--fs-xl); font-weight: 600; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stats strong.attn { color: var(--warn); }
+    .panel { padding-top: var(--s-5); display: grid; gap: var(--s-3); }
+    .item { padding: var(--s-5); display: grid; gap: var(--s-4); }
+    .item-head { display: flex; justify-content: space-between; gap: var(--s-4); align-items: start; flex-wrap: wrap; }
+    .item-head h3 { font-size: var(--fs-base); }
+    .item-head .by { font-size: 13px; color: var(--muted); margin-top: 3px; }
+    .kv { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-3) var(--s-5); padding: var(--s-4); background: var(--surface-2); border-radius: 12px; }
+    .kv dt { font-size: 12px; color: var(--muted); }
+    .kv dd { margin: 2px 0 0; font-size: 13.5px; font-weight: 500; }
+    .kv .wide { grid-column: span 2; }
+    .acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .changed { font-size: 12.5px; color: var(--warn); display: inline-flex; gap: 5px; align-items: center; font-weight: 600; }
+    .proofs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .proofs a { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--line-strong); font-size: 13px; text-decoration: none; }
+    .proofs a:hover { border-color: var(--accent); color: var(--accent); }
+    .report-text { font-size: var(--fs-sm); color: var(--ink-2); max-width: 70ch; }
+    .note-row { display: grid; grid-template-columns: 200px 1fr auto; gap: 8px; align-items: end; }
+    table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+    th { text-align: left; font-size: 12.5px; color: var(--muted); font-weight: 600; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+    td { padding: 12px; border-bottom: 1px solid var(--line); }
+    @media (max-width: 900px) { .stats { grid-template-columns: repeat(2, 1fr); } .stats div { border-left: 0 !important; padding-left: 0 !important; } .kv { grid-template-columns: 1fr 1fr; } .note-row { grid-template-columns: 1fr; } .tbl-wrap { overflow-x: auto; } }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="page-head"><h1>Review</h1></div>
+    <div class="stats">
+      <div><span>Jobs waiting</span><strong class="attn">3</strong></div>
+      <div><span>Employers waiting</span><strong class="attn">2</strong></div>
+      <div><span>Open reports</span><strong>3</strong></div>
+      <div><span>Live listings</span><strong>41</strong></div>
+      <div><span>Students</span><strong>287</strong></div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="jobs">Job queue <span class="n">3</span></button>
+      <button role="tab" aria-selected="false" data-tab="biz">Employers <span class="n">2</span></button>
+      <button role="tab" aria-selected="false" data-tab="reports">Reports <span class="n">3</span></button>
+      <button role="tab" aria-selected="false" data-tab="users">Users</button>
+    </div>
+
+    <div class="panel" id="tab-jobs">
+      <article class="surface item">
+        <div class="item-head"><div><h3>Kitchen helper, winter menu</h3><p class="by">Kacha Morich Cafe, verified business. New listing, submitted yesterday.</p></div><span class="pill warn">Pending</span></div>
+        <dl class="kv"><div><dt>Pay</dt><dd>BDT 4,000 / week</dd></div><div><dt>Paid by</dt><dd>Cash</dd></div><div><dt>Type</dt><dd>Seasonal</dd></div><div><dt>Seats</dt><dd>1</dd></div><div class="wide"><dt>Location</dt><dd>At the business, House 14, Road 7, Bashundhara</dd></div><div class="wide"><dt>Safety note</dt><dd>Kitchen work, closed shoes required. Shift ends 9 pm.</dd></div></dl>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-verify>Verify and publish</button><button class="btn btn-secondary btn-sm" data-reject>Reject with note</button><a class="btn btn-ghost btn-sm" href="job.html?id=j1">Open full listing</a></div>
+      </article>
+      <article class="surface item">
+        <div class="item-head"><div><h3>Home tutor, Class 8 maths</h3><p class="by">Notun Path Tutoring, verified business. <span class="changed"><i class="ph ph-pencil-simple"></i>Edited: pay changed from BDT 7,000 to BDT 8,000 / month</span></p></div><span class="pill warn">Pending</span></div>
+        <dl class="kv"><div><dt>Pay</dt><dd>BDT 8,000 / month</dd></div><div><dt>Paid by</dt><dd>Bank transfer</dd></div><div><dt>Type</dt><dd>Part-time</dd></div><div><dt>Seats</dt><dd>1</dd></div><div class="wide"><dt>Location</dt><dd><span class="pill warn" style="margin-right:6px"><i class="ph-fill ph-warning"></i>Private home</span>Road 11, Banani</dd></div><div class="wide"><dt>Safety note</dt><dd>A parent is at home during every session.</dd></div></dl>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-verify>Verify and publish</button><button class="btn btn-secondary btn-sm" data-reject>Reject with note</button></div>
+      </article>
+      <article class="surface item">
+        <div class="item-head"><div><h3>Leaflet distribution, Uttara</h3><p class="by">Uttara Fitness Club, <b>employer not verified yet</b>. New listing, submitted 5 days ago.</p></div><span class="pill warn">Pending</span></div>
+        <dl class="kv"><div><dt>Pay</dt><dd>BDT 900 fixed</dd></div><div><dt>Paid by</dt><dd>bKash</dd></div><div><dt>Type</dt><dd>One-time gig</dd></div><div><dt>Seats</dt><dd>4</dd></div><div class="wide"><dt>Location</dt><dd>Other agreed place, Sector 7 and 11, Uttara</dd></div><div class="wide"><dt>Safety note</dt><dd>You work in pairs. Daylight hours only.</dd></div></dl>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-verify>Verify and publish</button><button class="btn btn-secondary btn-sm" data-reject>Reject with note</button></div>
+      </article>
+    </div>
+
+    <div class="panel" id="tab-biz" hidden>
+      <article class="surface item">
+        <div class="item-head"><div><h3>Uttara Fitness Club</h3><p class="by">Individual business. Sector 7, Road 14, Uttara. Registered 6 days ago.</p></div><span class="pill warn">Pending</span></div>
+        <div class="proofs"><a href="#"><i class="ph ph-facebook-logo"></i>facebook.com/uttarafitnessclub</a><a href="#"><i class="ph ph-map-trifold"></i>Google Maps listing</a></div>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-verify>Verify business</button><button class="btn btn-secondary btn-sm" data-info>Ask for more proof</button></div>
+      </article>
+      <article class="surface item">
+        <div class="item-head"><div><h3>Bayside Logistics Ltd</h3><p class="by">Registered company. Legal name: Bayside Logistics Limited. Registration no. C-182347/2019.</p></div><span class="pill warn">Pending</span></div>
+        <div class="proofs"><a href="#"><i class="ph ph-globe-simple"></i>baysidelogistics.com.bd</a><a href="#"><i class="ph ph-identification-card"></i>Trade licence TRAD/DNCC/041285</a></div>
+        <div class="acts"><button class="btn btn-primary btn-sm" data-verify>Verify company</button><button class="btn btn-secondary btn-sm" data-info>Ask for more proof</button></div>
+      </article>
+    </div>
+
+    <div class="panel" id="tab-reports" hidden>
+      <article class="surface item">
+        <div class="item-head"><div><h3><span class="pill bad" style="margin-right:8px">Non-payment</span>Event registration desk</h3><p class="by">Reported by Imran Siddique, student, 1 hour ago. Against Shapla Events Ltd.</p></div><span class="pill">Open</span></div>
+        <p class="report-text">Worked the full day on 6 Dec. The supervisor said cash would be paid at the end of the day but nobody paid. Marked as not paid on 8 Dec.</p>
+        <div class="note-row">
+          <div class="field"><label for="st1">Status</label><select class="input" id="st1"><option>Open</option><option>Under review</option><option>Escalated to IUB</option><option>Closed</option></select></div>
+          <div class="field"><label for="nt1">Admin note</label><input class="input" id="nt1" placeholder="Visible to admins and, if escalated, to IUB"></div>
+          <button class="btn btn-primary" data-save>Save</button>
+        </div>
+      </article>
+      <article class="surface item">
+        <div class="item-head"><div><h3><span class="pill bad" style="margin-right:8px">Unsafe place</span>Home tutor, Class 8 maths</h3><p class="by">Reported by a student, today.</p></div><span class="pill warn">Under review</span></div>
+        <p class="report-text">The address in the listing is in Banani but the parent asked me on the phone to come to a different flat in Mohakhali instead.</p>
+        <div class="acts"><button class="btn btn-secondary btn-sm" data-save>Escalate to IUB</button><button class="btn btn-ghost btn-sm" data-save>Close report</button></div>
+      </article>
+      <article class="surface item">
+        <div class="item-head"><div><h3><span class="pill bad" style="margin-right:8px">Misleading listing</span>Data entry assistant</h3><p class="by">Reported 4 days ago. University note added 2 days ago.</p></div><span class="pill solid">Escalated to IUB</span></div>
+        <div class="banner info"><i class="ph ph-buildings"></i><div><strong>IUB note</strong><p>Contacted the employer. They agreed to correct the hours in the listing.</p></div></div>
+      </article>
+    </div>
+
+    <div class="panel" id="tab-users" hidden>
+      <div class="field" style="max-width:360px"><label for="us">Search users</label><div class="input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" id="us" placeholder="Name or email"></div></div>
+      <div class="surface tbl-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Role</th><th>Email</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Tasnim Rahman</td><td>Student</td><td>2310968@iub.edu.bd</td><td><span class="pill ok">Active</span></td><td><button class="btn btn-ghost btn-sm">Suspend</button></td></tr>
+            <tr><td>Kacha Morich Cafe</td><td>Business</td><td>hello@kachamorich.com</td><td><span class="pill ok">Active</span></td><td><button class="btn btn-ghost btn-sm">Suspend</button></td></tr>
+            <tr><td>Nodi Software Ltd</td><td>Company</td><td>hr@nodisoftware.com</td><td><span class="pill ok">Active</span></td><td><button class="btn btn-ghost btn-sm">Suspend</button></td></tr>
+            <tr><td>Rakib Hasan</td><td>Student</td><td>2221430@iub.edu.bd</td><td><span class="pill bad">Suspended</span></td><td><button class="btn btn-ghost btn-sm">Restore</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div><button class="btn btn-secondary btn-sm"><i class="ph ph-download-simple"></i>Export CSV</button></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mount, $, $$, toast, modal } from "./assets/ui.js";
+    mount({ role: "admin", current: "admin.html" });
+    $$(".tabs button").forEach((b) => (b.onclick = () => {
+      $$(".tabs button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+      ["jobs", "biz", "reports", "users"].forEach((t) => ($("#tab-" + t).hidden = t !== b.dataset.tab));
+    }));
+    document.addEventListener("click", (e) => {
+      const card = e.target.closest(".item");
+      if (e.target.closest("[data-verify]")) { card.querySelector(".item-head .pill").outerHTML = `<span class="pill ok"><i class="ph-fill ph-seal-check"></i>Verified</span>`; card.querySelector(".acts").remove(); toast("Verified. The employer has been notified."); }
+      if (e.target.closest("[data-reject]") || e.target.closest("[data-info]")) {
+        const info = !!e.target.closest("[data-info]");
+        const m = modal(`<div class="modal-head"><h2>${info ? "Ask for more proof" : "Reject this listing"}</h2><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+          <div class="field" id="rn"><label for="rnote">Note to the employer</label><textarea class="input" id="rnote" placeholder="${info ? "What else should they send?" : "What needs to change before it can go live?"}"></textarea><span class="error"><i class="ph ph-warning-circle"></i>A note is required.</span></div>
+          <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="rgo">Send note</button></div>`);
+        $("#rgo").onclick = () => { if (!$("#rnote").value.trim()) { $("#rn").classList.add("invalid"); return; } m.close(); card.querySelector(".item-head .pill").outerHTML = `<span class="pill ${info ? "warn" : "bad"}">${info ? "More proof requested" : "Rejected"}</span>`; card.querySelector(".acts").remove(); toast("Note sent to the employer.", "ph-paper-plane-tilt"); };
+      }
+      if (e.target.closest("[data-save]")) toast("Report updated.");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gig Hub</title>
+  <meta name="description" content="Part-time and short-term work for IUB students, from checked local businesses.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .hero { padding: var(--s-12) 0 var(--s-10); }
+    .hero .container { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: var(--s-12); align-items: center; }
+    .hero h1 { font-size: var(--fs-display); letter-spacing: -0.045em; line-height: 1.02; font-weight: 600; max-width: 13ch; }
+    .hero h1 em { font-style: normal; color: var(--accent); }
+    .hero p.lead { margin-top: var(--s-5); font-size: var(--fs-md); color: var(--ink-2); max-width: 44ch; }
+    .hero .ctas { display: flex; gap: var(--s-3); margin-top: var(--s-8); flex-wrap: wrap; }
+    .hero-visual { position: relative; padding: 0 0 var(--s-10) var(--s-10); }
+    .hero-visual img { width: 100%; aspect-ratio: 5 / 4.4; max-height: min(520px, 62dvh); object-fit: cover; border-radius: 24px; filter: saturate(0.85) contrast(1.02); background: var(--surface-2); }
+    .hero-visual .job-card { position: absolute; left: 0; bottom: 0; width: min(330px, 78%); box-shadow: var(--shadow-3); }
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-copy > * { animation: rise var(--dur-3) var(--ease-out) both; }
+      .hero-copy > *:nth-child(2) { animation-delay: 80ms; }
+      .hero-copy > *:nth-child(3) { animation-delay: 160ms; }
+      .hero-visual { animation: rise 700ms var(--ease-out) 120ms both; }
+      .hero-visual .job-card { animation: rise 700ms var(--ease-out) 380ms both; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } }
+
+    .search-band { padding: var(--s-6) 0 var(--s-16); }
+    .search-box { display: grid; grid-template-columns: 1fr 220px auto; gap: var(--s-2); padding: var(--s-2); background: var(--surface); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-2); }
+    .search-box .input { border-color: transparent; height: 52px; font-size: var(--fs-base); }
+    .search-box .input:hover { border-color: var(--line); }
+    .search-box .btn { height: 52px; padding: 0 26px; }
+    .search-band .chip-row { margin-top: var(--s-4); }
+
+    .two-kinds { padding: var(--s-16) 0; }
+    .two-kinds h2, .how h2, .safety h2 { font-size: var(--fs-2xl); letter-spacing: -0.035em; max-width: 22ch; }
+    .two-kinds .cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-8); margin-top: var(--s-10); }
+    .two-kinds .col-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-bottom: var(--s-3); margin-bottom: var(--s-4); border-bottom: 1px solid var(--line); }
+    .two-kinds .col-head h3 { font-size: var(--fs-md); }
+    .two-kinds .col-head a { font-size: var(--fs-sm); font-weight: 600; color: var(--accent); text-decoration: none; }
+    .two-kinds .stack { display: grid; gap: var(--s-3); }
+
+    .how { padding: var(--s-16) 0; }
+    .how ol { list-style: none; padding: 0; margin: var(--s-10) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-6); counter-reset: s; position: relative; }
+    .how ol::before { content: ""; position: absolute; top: 22px; left: 22px; right: 12%; height: 1px; background: var(--line-strong); }
+    .how li { position: relative; }
+    .how li .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; background: var(--surface); border: 1px solid var(--line-strong); color: var(--accent); position: relative; }
+    .how li h3 { margin-top: var(--s-4); font-size: var(--fs-md); }
+    .how li p { margin-top: 6px; color: var(--muted); font-size: var(--fs-sm); max-width: 28ch; }
+
+    .safety { padding: var(--s-16) 0; }
+    .eyebrow { font-size: 12.5px; font-weight: 600; color: var(--accent); margin-bottom: var(--s-3); display: block; }
+    .bento { display: grid; grid-template-columns: 1.25fr 1fr 1fr; grid-template-rows: auto auto; gap: var(--s-4); margin-top: var(--s-10); }
+    .bento > * { border-radius: 20px; padding: var(--s-6); min-height: 210px; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; }
+    .bento h3 { font-size: var(--fs-md); }
+    .bento p { font-size: var(--fs-sm); color: var(--ink-2); max-width: 36ch; }
+    .bento .b-photo { grid-row: span 2; position: relative; overflow: hidden; color: #f4f7f5; justify-content: flex-end; min-height: 440px; }
+    .bento .b-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .bento .b-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgb(6 20 14 / 0.82)); }
+    .bento .b-photo > div { position: relative; z-index: 1; }
+    .bento .b-photo p { color: rgb(244 247 245 / 0.86); }
+    .bento .b-terms { background: var(--surface); border: 1px solid var(--line); grid-column: span 2; justify-content: space-between; }
+    .bento .b-terms .mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); padding-bottom: var(--s-4); border-bottom: 1px dashed var(--line); }
+    .bento .b-terms .mini span { display: block; font-size: 12px; color: var(--muted); }
+    .bento .b-terms .mini strong { font-size: var(--fs-sm); font-weight: 600; }
+    .bento .b-report { background: var(--accent-soft); }
+    .bento .b-report p { color: var(--ink-2); }
+    .bento .b-uni { background: var(--surface-2); }
+    .bento .big-ic { font-size: 1.7rem; color: var(--accent); margin-bottom: auto; }
+
+    .employers { padding: var(--s-16) 0 0; }
+    .emp { display: grid; grid-template-columns: 1fr 1fr; border-radius: 28px; overflow: hidden; background: var(--surface); border: 1px solid var(--line); }
+    .emp img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+    .emp .copy { padding: var(--s-12); display: flex; flex-direction: column; justify-content: center; gap: var(--s-4); }
+    .emp h2 { font-size: var(--fs-2xl); letter-spacing: -0.035em; }
+    .emp ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; color: var(--ink-2); font-size: var(--fs-sm); }
+    .emp li { display: flex; gap: 10px; align-items: start; }
+    .emp li i { color: var(--accent); font-size: 1.1rem; margin-top: 1px; }
+
+    @media (max-width: 900px) {
+      .hero { padding-top: var(--s-10); }
+      .hero .container, .two-kinds .cols, .emp { grid-template-columns: 1fr; }
+      .hero-visual { padding-left: var(--s-6); }
+      .search-box { grid-template-columns: 1fr; }
+      .how ol { grid-template-columns: 1fr 1fr; }
+      .how ol::before { display: none; }
+      .bento { grid-template-columns: 1fr; }
+      .bento .b-photo, .bento .b-terms { grid-row: auto; grid-column: auto; min-height: 320px; }
+      .bento .b-terms .mini { grid-template-columns: 1fr 1fr; }
+      .emp .copy { padding: var(--s-8) var(--s-6); }
+      .emp img { min-height: 240px; }
+    }
+    @media (max-width: 560px) { .how ol { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-copy">
+          <h1>Student work with the terms <em>up front.</em></h1>
+          <p class="lead">See the pay, the place and the safety notes before you apply. Every listing is checked by our team first.</p>
+          <div class="ctas">
+            <a class="btn btn-primary btn-lg" href="jobs.html">Find work <i class="ph ph-arrow-right"></i></a>
+            <a class="btn btn-secondary btn-lg" href="#employers">Hire students</a>
+          </div>
+        </div>
+        <div class="hero-visual" id="heroVisual">
+          <img src="https://picsum.photos/id/1060/900/1000" alt="A barista pouring coffee at a cafe counter" width="900" height="1000">
+        </div>
+      </div>
+    </section>
+
+    <section class="search-band">
+      <div class="container">
+        <form class="search-box" action="jobs.html" role="search">
+          <label class="sr-only" for="q">Search jobs</label>
+          <div class="input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" id="q" name="q" placeholder="Try barista, tutor, data entry"></div>
+          <label class="sr-only" for="area">Area</label>
+          <select class="input" id="area" name="area"><option value="">Any area</option><option>Bashundhara</option><option>Gulshan</option><option>Banani</option><option>Dhanmondi</option><option>Uttara</option><option>Mirpur</option><option>Online</option></select>
+          <button class="btn btn-primary">Search</button>
+        </form>
+        <div class="chip-row" id="catChips"></div>
+      </div>
+    </section>
+
+    <section class="two-kinds">
+      <div class="container">
+        <h2 class="reveal">Regular hours or a one-day gig. Both are here.</h2>
+        <div class="cols">
+          <div class="reveal" style="--i:1">
+            <div class="col-head"><h3>Regular work</h3><a href="jobs.html?kind=regular">See all</a></div>
+            <div class="stack" id="regular"></div>
+          </div>
+          <div class="reveal" style="--i:2">
+            <div class="col-head"><h3>Short-term gigs</h3><a href="jobs.html?kind=gig">See all</a></div>
+            <div class="stack" id="gigs"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <div class="container">
+        <h2 class="reveal">You apply. The employer chooses. Nobody races a timer.</h2>
+        <ol>
+          <li class="reveal" style="--i:0"><span class="ic"><i class="ph ph-paper-plane-tilt"></i></span><h3>Apply</h3><p>Send a short message. The job stays open for other students too.</p></li>
+          <li class="reveal" style="--i:1"><span class="ic"><i class="ph ph-hand-pointing"></i></span><h3>Get selected</h3><p>The employer reads every application and picks someone for each seat.</p></li>
+          <li class="reveal" style="--i:2"><span class="ic"><i class="ph ph-check-square-offset"></i></span><h3>Finish the work</h3><p>Mark it done with a note or photo. The employer confirms it.</p></li>
+          <li class="reveal" style="--i:3"><span class="ic"><i class="ph ph-receipt"></i></span><h3>Record the payment</h3><p>Either side marks it paid or not paid. Both of you see the same status.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="safety" id="safety">
+      <div class="container">
+        <span class="eyebrow">Safety and trust</span>
+        <h2 class="reveal">Built around the two questions students asked most.</h2>
+        <div class="bento">
+          <div class="b-photo reveal">
+            <img src="https://picsum.photos/id/342/800/1000" alt="" loading="lazy">
+            <div><h3>Every employer is checked</h3><p>Businesses show us a website, page, licence or map listing. New and changed jobs wait for review before students see them.</p></div>
+          </div>
+          <div class="b-terms reveal" style="--i:1">
+            <div class="mini">
+              <div><span>Pay</span><strong class="mono">BDT 130 / hour</strong></div>
+              <div><span>Paid by</span><strong>Cash</strong></div>
+              <div><span>Place</span><strong>At the business</strong></div>
+              <div><span>Ends</span><strong>10 pm, rickshaw paid</strong></div>
+            </div>
+            <div><h3>Will I be paid? Where am I going?</h3><p>Pay, payment method, location and the employer's safety note sit above the Apply button on every job.</p></div>
+          </div>
+          <div class="b-report reveal" style="--i:2">
+            <i class="ph ph-flag big-ic"></i>
+            <h3>Report a problem</h3>
+            <p>Unsafe place, a fake listing or missing pay. Our team reviews every report.</p>
+          </div>
+          <div class="b-uni reveal" style="--i:3">
+            <i class="ph ph-buildings big-ic"></i>
+            <h3>A university path for serious cases</h3>
+            <p>Serious disputes can be escalated to IUB. IUB does not guarantee pay or jobs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="employers" id="employers">
+      <div class="container">
+        <div class="emp reveal">
+          <img src="https://picsum.photos/id/395/900/760" alt="Customers ordering at a busy cafe counter" loading="lazy">
+          <div class="copy">
+            <h2>Hiring for a shift or a one-day task?</h2>
+            <p class="muted">Post the job once, read every application and pick the students you want.</p>
+            <ul>
+              <li><i class="ph ph-check"></i>Part-time, internship, freelance, seasonal or one-time work</li>
+              <li><i class="ph ph-check"></i>Hire one student or fill several seats</li>
+              <li><i class="ph ph-check"></i>A verified badge once we have checked your business</li>
+            </ul>
+            <div><a class="btn btn-primary btn-lg" href="login.html?portal=business&mode=register">Hire students</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { mount, jobCard, $ } from "./assets/ui.js";
+    import { jobs, categories } from "./assets/data.js";
+    mount({ role: "public" });
+    $("#heroVisual").insertAdjacentHTML("beforeend", jobCard(jobs[0]));
+    const regular = ["part_time", "full_time", "internship", "contract", "seasonal"];
+    $("#regular").innerHTML = jobs.filter((j) => regular.includes(j.type)).slice(0, 3).map(jobCard).join("");
+    $("#gigs").innerHTML = jobs.filter((j) => !regular.includes(j.type)).slice(0, 3).map(jobCard).join("");
+    $("#catChips").innerHTML = categories.slice(0, 7).map((c) => `<a class="chip" href="jobs.html?category=${encodeURIComponent(c)}" style="text-decoration:none">${c}</a>`).join("");
+  </script>
+</body>
+</html>

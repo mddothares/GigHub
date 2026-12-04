@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .back { display: inline-flex; align-items: center; gap: 6px; margin: var(--s-8) 0 var(--s-5); font-size: var(--fs-sm); color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--ink); }
+    .job-head { display: grid; gap: var(--s-3); padding-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
+    .job-head .biz { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-weight: 500; }
+    .job-head h1 { font-size: var(--fs-2xl); letter-spacing: -0.035em; max-width: 24ch; }
+    .job-head .tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: 1fr 380px; gap: var(--s-12); align-items: start; padding-top: var(--s-8); }
+    .body h2 { font-size: var(--fs-md); margin-bottom: var(--s-3); }
+    .body section + section { margin-top: var(--s-10); }
+    .body p { color: var(--ink-2); max-width: 65ch; }
+    .facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-5) var(--s-8); }
+    .facts dt { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .facts dd { margin: 4px 0 0; font-weight: 500; }
+    .about { display: flex; gap: var(--s-4); align-items: start; }
+    .terms { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: var(--s-5); padding: var(--s-6); border-radius: 20px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-2); }
+    .terms .pay { font-size: 2rem; font-weight: 600; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1; }
+    .terms .pay small { font-size: var(--fs-base); color: var(--muted); font-weight: 500; letter-spacing: 0; margin-left: 6px; }
+    .terms dl { margin: 0; display: grid; gap: var(--s-4); }
+    .terms .row { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+    .terms .row i { font-size: 1.2rem; color: var(--ink-2); margin-top: 1px; }
+    .terms dt { font-size: 12.5px; color: var(--muted); }
+    .terms dd { margin: 2px 0 0; font-size: var(--fs-sm); font-weight: 500; line-height: 1.45; }
+    .terms .safety dd { font-weight: 400; color: var(--ink-2); }
+    .terms .foot { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); padding-top: var(--s-4); border-top: 1px dashed var(--line); }
+    .terms .note { font-size: 12.5px; color: var(--muted); text-align: center; }
+    .report-link { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 13px; color: var(--muted); background: none; border: 0; text-decoration: underline; text-underline-offset: 3px; }
+    .report-link:hover { color: var(--danger); }
+    .radio-list { display: grid; gap: 8px; }
+    .radio-list label { display: flex; gap: 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--r-control); font-size: var(--fs-sm); cursor: pointer; }
+    .radio-list label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+    .radio-list input { accent-color: var(--accent); }
+    @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .terms { position: static; order: -1; } .facts { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main class="container" id="page"></main>
+
+  <script type="module">
+    import { mount, $, esc, modal, toast, seats, shortDate, money } from "./assets/ui.js";
+    import { jobs, businesses, labels } from "./assets/data.js";
+    const params = new URLSearchParams(location.search);
+    const visitor = params.get("as") === "visitor";
+    mount({ role: visitor ? "public" : "student" });
+
+    const job = jobs.find((j) => j.id === params.get("id")) || jobs[0];
+    const biz = businesses[job.biz];
+    document.title = job.title;
+    const free = job.vacancies - job.filled;
+
+    $("#page").innerHTML = `
+      <a class="back" href="jobs.html"><i class="ph ph-arrow-left"></i>All jobs</a>
+      <header class="job-head">
+        <div class="biz"><span class="avatar">${biz.name.split(" ").map((w) => w[0]).slice(0, 2).join("")}</span>${esc(biz.name)}${biz.verified ? `<span class="verified"><i class="ph-fill ph-seal-check"></i>Verified ${biz.kind === "company" ? "company" : "business"}</span>` : ""}</div>
+        <h1>${esc(job.title)}</h1>
+        <div class="tags"><span class="tag">${labels.type[job.type]}</span><span class="tag">${esc(job.category)}</span><span class="tag">${labels.arrangement[job.arrangement]}</span><span class="tag">Posted ${job.posted.toLowerCase()}</span></div>
+      </header>
+      <div class="grid">
+        <div class="body">
+          <section><h2>About the work</h2><p>${esc(job.description)}</p></section>
+          <section>
+            <h2>Schedule and requirements</h2>
+            <dl class="facts">
+              <div><dt><i class="ph ph-clock"></i>Schedule</dt><dd>${esc(job.schedule)}</dd></div>
+              <div><dt><i class="ph ph-calendar-blank"></i>Dates</dt><dd>${shortDate(job.start)}${job.end !== job.start ? " to " + shortDate(job.end) : ""}</dd></div>
+              <div><dt><i class="ph ph-sparkle"></i>Skills</dt><dd>${job.skills.length ? job.skills.map(esc).join(", ") : "No special skills needed"}</dd></div>
+              <div><dt><i class="ph ph-student"></i>Experience</dt><dd>${esc(job.experience || "None needed")}</dd></div>
+            </dl>
+          </section>
+          <section>
+            <h2>About ${esc(biz.name)}</h2>
+            <div class="about"><p>${biz.kind === "company" ? "Registered company" : "Local business"} in ${esc(biz.area)}. ${biz.verified ? "Our team checked this employer's details before approving its listings." : "This employer's account is still being checked. This listing itself was reviewed."}</p></div>
+          </section>
+          <section>
+            <div class="banner info"><i class="ph ph-info"></i><p>Gig Hub does not hold or send money. The pay is settled between you and the employer using the method shown. If something goes wrong, report it and our team will review it.</p></div>
+          </section>
+        </div>
+
+        <aside class="terms" aria-label="Terms of this job">
+          ${job.locType === "private_home" ? `<div class="banner warn"><i class="ph-fill ph-warning"></i><div><strong>This job is in a private home</strong><p>Tell someone where you are going, and use the trial session to decide. You can decline at any time.</p></div></div>` : ""}
+          <div class="pay">${money(job).replace('class="mono"', "")}</div>
+          <dl>
+            <div class="row"><i class="ph ph-wallet"></i><div><dt>Paid by</dt><dd>${labels.method[job.method]}</dd></div></div>
+            <div class="row"><i class="ph ${labels.locIcon[job.locType]}"></i><div><dt>${labels.locType[job.locType]}</dt><dd>${esc(job.location)}</dd></div></div>
+            <div class="row safety"><i class="ph ph-shield-check"></i><div><dt>Safety note from the employer</dt><dd>${esc(job.safety || "The employer did not add a safety note. Read our safety guidance before you travel.")}</dd></div></div>
+          </dl>
+          <div class="foot"><span>${seats(job.vacancies, job.filled)}</span><span>Apply by ${shortDate(job.deadline)}</span></div>
+          <div id="applyArea">
+            ${visitor ? `<a class="btn btn-primary btn-lg btn-block" href="login.html?next=job.html%3Fid%3D${job.id}">Log in to apply</a>`
+                      : `<button class="btn btn-primary btn-lg btn-block" id="applyBtn">Apply</button>`}
+          </div>
+          <p class="note">Applying does not reserve the job. The employer reads every application and chooses.</p>
+          <button class="report-link" id="reportBtn"><i class="ph ph-flag"></i>Report this listing</button>
+        </aside>
+      </div>`;
+
+    $("#applyBtn")?.addEventListener("click", () => {
+      const m = modal(`
+        <div class="modal-head"><div><h2>Apply to ${esc(job.title)}</h2><p class="muted" style="margin-top:4px;font-size:14px">${esc(biz.name)} sees your name, university, skills and this message. Your phone number is shared only if you are selected.</p></div><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+        <div class="field"><label for="msg">Message to the employer <span class="muted" style="font-weight:400">(optional)</span></label><textarea class="input" id="msg" maxlength="600" placeholder="Why you fit, and when you are free"></textarea><span class="help">Up to 600 characters.</span></div>
+        <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-primary" id="sendApp">Send application</button></div>`);
+      $("#sendApp").onclick = () => {
+        m.close();
+        $("#applyArea").innerHTML = `<div class="banner ok"><i class="ph-fill ph-check-circle"></i><div><strong>Application sent</strong>You can follow it in <a href="student.html">My work</a>. You can withdraw it until the employer decides.</div></div>`;
+        toast("Application sent to " + esc(biz.name) + ".");
+      };
+    });
+
+    $("#reportBtn").onclick = () => {
+      const m = modal(`
+        <div class="modal-head"><div><h2>Report this listing</h2><p class="muted" style="margin-top:4px;font-size:14px">Our team reviews every report. A report does not remove the listing by itself.</p></div><button class="icon-btn" data-close aria-label="Close"><i class="ph ph-x"></i></button></div>
+        <div class="field"><span class="label">What is wrong?</span>
+          <div class="radio-list">
+            <label><input type="radio" name="cat" checked>The place seems unsafe</label>
+            <label><input type="radio" name="cat">The task looks illegal</label>
+            <label><input type="radio" name="cat">The listing is misleading or fake</label>
+            <label><input type="radio" name="cat">I was not paid what was promised</label>
+            <label><input type="radio" name="cat">Something else</label>
+          </div>
+        </div>
+        <div class="field" id="descField" style="margin-top:16px"><label for="desc">Describe what happened</label><textarea class="input" id="desc" placeholder="What did you see or experience?"></textarea><span class="error"><i class="ph ph-warning-circle"></i>Please describe the problem in at least 10 characters.</span></div>
+        <div class="modal-foot"><button class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-danger" id="sendReport">Send report</button></div>`);
+      $("#sendReport").onclick = () => {
+        if ($("#desc").value.trim().length < 10) { $("#descField").classList.add("invalid"); return; }
+        m.close(); toast("Report sent. Our team will review it.", "ph-flag");
+      };
+    };
+  </script>
+</body>
+</html>

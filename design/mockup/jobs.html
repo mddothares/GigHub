@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find Work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/app.css">
+  <style>
+    .page-head { padding: var(--s-10) 0 var(--s-6); display: flex; align-items: end; justify-content: space-between; gap: var(--s-4); flex-wrap: wrap; }
+    .page-head h1 { font-size: var(--fs-2xl); letter-spacing: -0.035em; }
+    .page-head p { margin-top: 6px; color: var(--muted); }
+    .layout { display: grid; grid-template-columns: 272px 1fr; gap: var(--s-8); align-items: start; }
+    .filters { position: sticky; top: calc(var(--header-h) + 20px); display: grid; gap: var(--s-6); }
+    .filters fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .filters legend { font-size: var(--fs-sm); font-weight: 600; margin-bottom: 10px; padding: 0; }
+    .filters .chip { height: 32px; font-size: 12.5px; }
+    .results-bar { display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); margin-bottom: var(--s-4); font-size: var(--fs-sm); color: var(--muted); }
+    .results-bar select { width: auto; height: 36px; font-size: 13px; }
+    .results { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+    .results .empty { grid-column: 1 / -1; }
+    .filter-toggle { display: none; }
+    .active-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--s-4); }
+    .active-filters:empty { display: none; }
+    @media (max-width: 1024px) { .results { grid-template-columns: 1fr; } }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .filter-toggle { display: inline-flex; }
+      .filters { position: static; display: none; padding: var(--s-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-surface); }
+      .filters.open { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>Find work</h1>
+        <p>Only listings our team has checked are shown here.</p>
+      </div>
+      <button class="btn btn-secondary filter-toggle" id="filterToggle"><i class="ph ph-sliders-horizontal"></i>Filters</button>
+    </div>
+
+    <div class="layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="field">
+          <label for="q">Keyword</label>
+          <div class="input-icon"><i class="ph ph-magnifying-glass"></i><input class="input" id="q" placeholder="Title, business or skill"></div>
+        </div>
+        <fieldset><legend>Employment type</legend><div class="chip-row" data-filter="type"></div></fieldset>
+        <fieldset><legend>Place of work</legend><div class="chip-row" data-filter="locType"></div></fieldset>
+        <fieldset><legend>Arrangement</legend><div class="chip-row" data-filter="arrangement"></div></fieldset>
+        <div class="field"><label for="category">Category</label><select class="input" id="category"><option value="">All categories</option></select></div>
+        <div class="field"><label for="structure">Pay structure</label><select class="input" id="structure"><option value="">Any</option><option value="hourly">Hourly</option><option value="daily">Daily</option><option value="weekly">Weekly</option><option value="monthly">Monthly</option><option value="fixed">Fixed</option></select></div>
+        <div class="field"><label for="area">Area</label><select class="input" id="area"><option value="">Any area</option><option>Bashundhara</option><option>Gulshan</option><option>Banani</option><option>Dhanmondi</option><option>Uttara</option><option>Mirpur</option><option>Online</option></select></div>
+        <button class="btn btn-ghost" id="clear"><i class="ph ph-x"></i>Clear filters</button>
+      </aside>
+
+      <section>
+        <div class="results-bar">
+          <span id="count" aria-live="polite"></span>
+          <label>Sort <select class="input" id="sort"><option value="new">Newest</option><option value="deadline">Deadline soonest</option><option value="pay">Highest pay</option></select></label>
+        </div>
+        <div class="active-filters" id="active"></div>
+        <div class="results" id="results"></div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { mount, jobCard, $, $$ } from "./assets/ui.js";
+    import { jobs, labels, categories, businesses } from "./assets/data.js";
+    mount({ role: "public", current: "jobs.html" });
+
+    const state = { q: "", type: new Set(), locType: new Set(), arrangement: new Set(), category: "", structure: "", area: "", sort: "new" };
+    const params = new URLSearchParams(location.search);
+    if (params.get("q")) state.q = params.get("q");
+    if (params.get("category")) state.category = params.get("category");
+    if (params.get("area")) state.area = params.get("area");
+    if (params.get("kind") === "gig") ["one_time_gig", "freelance", "temporary"].forEach((t) => state.type.add(t));
+    if (params.get("kind") === "regular") ["part_time", "full_time", "internship", "contract", "seasonal"].forEach((t) => state.type.add(t));
+
+    for (const el of $$("[data-filter]")) {
+      const key = el.dataset.filter;
+      el.innerHTML = Object.entries(labels[key]).map(([v, t]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${state[key].has(v)}">${t}</button>`).join("");
+      el.onclick = (e) => {
+        const b = e.target.closest(".chip"); if (!b) return;
+        state[key].has(b.dataset.v) ? state[key].delete(b.dataset.v) : state[key].add(b.dataset.v);
+        b.setAttribute("aria-pressed", state[key].has(b.dataset.v)); render();
+      };
+    }
+    $("#category").innerHTML += categories.map((c) => `<option>${c}</option>`).join("");
+    $("#q").value = state.q; $("#category").value = state.category; $("#area").value = state.area;
+    $("#q").oninput = (e) => { state.q = e.target.value; render(); };
+    for (const id of ["category", "structure", "area", "sort"]) $("#" + id).onchange = (e) => { state[id] = e.target.value; render(); };
+    $("#clear").onclick = () => {
+      Object.assign(state, { q: "", category: "", structure: "", area: "" });
+      ["type", "locType", "arrangement"].forEach((k) => state[k].clear());
+      $$(".filters .chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+      ["q", "category", "structure", "area"].forEach((id) => ($("#" + id).value = ""));
+      render();
+    };
+    $("#filterToggle").onclick = () => $("#filters").classList.toggle("open");
+
+    function render() {
+      const q = state.q.trim().toLowerCase();
+      let list = jobs.filter((j) =>
+        (!q || [j.title, j.description, businesses[j.biz].name, ...j.skills].join(" ").toLowerCase().includes(q)) &&
+        (!state.type.size || state.type.has(j.type)) &&
+        (!state.locType.size || state.locType.has(j.locType)) &&
+        (!state.arrangement.size || state.arrangement.has(j.arrangement)) &&
+        (!state.category || j.category === state.category) &&
+        (!state.structure || j.structure === state.structure) &&
+        (!state.area || j.area === state.area));
+      if (state.sort === "deadline") list.sort((a, b) => a.deadline.localeCompare(b.deadline));
+      if (state.sort === "pay") list.sort((a, b) => b.pay - a.pay);
+      $("#count").textContent = `${list.length} ${list.length === 1 ? "job" : "jobs"} open`;
+      $("#results").innerHTML = list.length ? list.map(jobCard).join("") :
+        `<div class="empty surface"><span class="ic"><i class="ph ph-binoculars"></i></span><h3>No jobs match these filters</h3><p>Try removing a filter or searching a broader word. New listings appear here after our team checks them.</p><button class="btn btn-secondary btn-sm" onclick="document.getElementById('clear').click()">Clear filters</button></div>`;
+    }
+    // Loading state shown briefly, the shape matches the final cards
+    $("#results").innerHTML = Array.from({ length: 4 }, () => `<div class="surface pad" style="display:grid;gap:12px"><div class="skeleton" style="height:14px;width:45%"></div><div class="skeleton" style="height:20px;width:75%"></div><div class="skeleton" style="height:18px;width:35%"></div><div class="skeleton" style="height:14px;width:60%"></div></div>`).join("");
+    setTimeout(render, 450);
+  </script>
+</body>
+</html>
