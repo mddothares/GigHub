@@ -18,6 +18,31 @@ const side = {
   company: ["Fill internships and part-time roles with IUB students.", ["For registered companies and organizations", "Listings reviewed within one working day", "Verified company badge on every listing"]],
 };
 
+// DEMO MODE, for the course presentation: one-click logins. Matches server/demo.js.
+// Set DEMO_LOGINS to [] after the demo to hide the panel.
+const DEMO_LOGINS = [
+  ["Admin", "admin@gighub.local", "Admin@12345"],
+  ["University", "university@gighub.local", "Univ@12345"],
+  ["Student: Tasnim", "tasnim@iub.edu.bd", "Student@123"],
+  ["Student: Farhan", "farhan@iub.edu.bd", "Student@123"],
+  ["Student: Arif", "arif@iub.edu.bd", "Student@123"],
+  ["Student: Nusrat", "nusrat@iub.edu.bd", "Student@123"],
+  ["Business: Cafe", "cafe@gighub.local", "Business@123"],
+  ["Business: Tutoring", "tutoring@gighub.local", "Business@123"],
+  ["Business: Fitness (pending)", "fitness@gighub.local", "Business@123"],
+  ["Company: Pixelbari", "studio@gighub.local", "Company@123"],
+  ["Company: Shapla Events", "events@gighub.local", "Company@123"],
+  ["Company: Nodi Software", "hr@gighub.local", "Company@123"],
+  ["Company: Bayside (pending)", "bayside@gighub.local", "Company@123"],
+];
+const demoPanel = () => !DEMO_LOGINS.length ? "" : `
+    <div class="field" style="border:1px solid var(--line, #ddd);border-radius:12px;padding:14px">
+      <strong>Demo accounts</strong><span class="help">Click one to log in.</span>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px">
+        ${DEMO_LOGINS.map(([label, email], i) => `<button type="button" class="btn btn-secondary btn-sm" data-demo="${i}" title="${email}">${label}</button>`).join("")}
+      </div>
+    </div>`;
+
 const field = (name, label, { type = "text", help = "", placeholder = "", auto = "", required = true } = {}) => `
   <div class="field"><label for="f-${name}">${label}</label>
   <input class="input" id="f-${name}" name="${name}" type="${type}" ${placeholder ? `placeholder="${placeholder}"` : ""} ${auto ? `autocomplete="${auto}"` : ""} ${required ? "required" : ""}>
@@ -68,12 +93,19 @@ function render() {
       <button class="btn btn-primary btn-lg btn-block" id="submitBtn">${reg ? "Create account" : "Log in"}</button>
       ${reg ? "" : `<a href="forgot.html" class="link small" style="text-align:center">Forgot your password?</a>`}
     </form>
+    ${reg ? "" : demoPanel()}
     <p class="switch">${reg ? `Already have an account? <a class="link" href="#" data-mode="login">Log in</a>` : `New to Gig Hub? <a class="link" href="#" data-mode="register">Create an account</a>`}</p>`;
   $("#sideCopy").innerHTML = `<h2>${side[p][0]}</h2><ul>${side[p][1].map((t) => `<li><i class="ph ph-check-circle"></i>${t}</li>`).join("")}</ul>`;
 
   $$("[data-portal]").forEach((b) => b.addEventListener("click", () => { state.portal = b.dataset.portal; sync(); render(); }));
   $$("[data-mode]").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); state.mode = a.dataset.mode; sync(); render(); }));
   $("#form").addEventListener("submit", submit);
+  $$("[data-demo]").forEach((b) => b.addEventListener("click", () => {
+    const [, email, password] = DEMO_LOGINS[b.dataset.demo];
+    $("#f-email").value = email;
+    $("#f-password").value = password;
+    $("#form").requestSubmit();
+  }));
 }
 
 function sync() {

@@ -5,6 +5,7 @@ import { AppError, conflict, badRequest, created, fromDb } from "../http.js";
 import { sessionCookies, clearCookies, tokensFrom } from "../session.js";
 import { registerSchema, loginSchema, passwordChangeSchema, forgotSchema, resetSchema } from "../validate.js";
 import { audit, notify, rateLimit } from "../services.js";
+import { findDemo, ensureDemoAccount } from "../demo.js";
 
 export async function loadMe(user) {
   if (!user) return null;
@@ -41,6 +42,13 @@ export function register(r) {
     if (error) {
       if (/already registered|already exists/i.test(error.message)) throw conflict("An account with this email already exists. Log in instead.");
       if (/password/i.test(error.message)) throw badRequest(error.message);
+      // Supabase could not send the confirmation email: its built-in mailer is rate limited and only
+      // mails the project's team members, so production needs custom SMTP (README, deploy step 1).
+      if (error.status === 429 || /rate limit/i.test(error.message)) throw new AppError(429, "RATE_LIMITED", "Too many sign-ups right now. Please try again in an hour.");
+      if (/sending|smtp|not authorized|invalid/i.test(error.message)) {
+        console.error("signUp email error:", error.message);
+        throw new AppError(503, "EMAIL", "We could not send the confirmation email to this address. Please try again later.");
+      }
       throw error;
     }
     if (!data.user || data.user.identities?.length === 0) throw conflict("An account with this email already exists. Log in instead.");
@@ -74,9 +82,17 @@ export function register(r) {
     const input = loginSchema.parse(ctx.body);
     await rateLimit(`login:ip:${ctx.ip}`, 30, 600);
     await rateLimit(`login:email:${input.email}`, 10, 600);
-    const { data, error } = await authClient().auth.signInWithPassword({ email: input.email, password: input.password });
+    let { data, error } = await authClient().auth.signInWithPassword({ email: input.email, password: input.password });
+    // Demo mode: a listed demo login always works; create or repair the account, then try again.
+    const demo = error ? findDemo(input.email, input.password) : null;
+    if (demo) {
+      await ensureDemoAccount(demo);
+      ({ data, error } = await authClient().auth.signInWithPassword({ email: input.email, password: input.password }));
+    }
     if (error) {
       if (/not confirmed/i.test(error.message)) throw new AppError(403, "EMAIL_NOT_CONFIRMED", "Confirm your email first. Open the link we sent to your inbox.");
+      // A wrong anon key or a broken auth row also lands here; log the real reason for the Vercel logs.
+      if (!/invalid login credentials/i.test(error.message)) console.error("signIn error:", error.status, error.message);
       throw new AppError(401, "BAD_LOGIN", "That email and password did not match an account.");
     }
     const profile = must(await db().from("profiles").select("id, role, email, display_name, phone, status").eq("id", data.user.id).maybeSingle());
